@@ -267,7 +267,7 @@ export const COPY = {
     nav: { about: 'Про мене', stack: 'Стек', experience: 'Досвід', projects: 'Проєкти', contact: 'Контакти' },
     hero: {
       eyebrow: 'Відкритий до пропозицій',
-      facts: ['Middle+', 'Україна · Remote · UTC+2', 'English: Intermediate+', 'Магістр, кібербезпека'],
+      facts: ['Україна · Remote · UTC+2', 'English: Intermediate+', 'Магістр, кібербезпека'],
       lead: 'Понад 5 років будую складні вебзастосунки: від CRM і банкінгу до моніторингу заводу в реальному часі. Сильна база в Angular і TypeScript, а останнім часом ще й .NET, PostgreSQL та SignalR.',
       cta: 'Написати мені',
       cv: 'Мої проєкти',
@@ -318,7 +318,7 @@ export const COPY = {
     nav: { about: 'About', stack: 'Stack', experience: 'Experience', projects: 'Projects', contact: 'Contact' },
     hero: {
       eyebrow: 'Open to work',
-      facts: ['Middle+', 'Ukraine · Remote · UTC+2', 'English: Intermediate+', "Master's, Cyber Security"],
+      facts: ['Ukraine · Remote · UTC+2', 'English: Intermediate+', "Master's, Cyber Security"],
       lead: 'For 5+ years I have been building complex web applications, from CRM and banking to real-time factory monitoring. A strong Angular and TypeScript foundation, recently extended with .NET, PostgreSQL and SignalR.',
       cta: 'Get in touch',
       cv: 'See my projects',
