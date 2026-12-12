@@ -169,6 +169,7 @@ export const PROJECTS: Project[] = [
   {
     id: 'vadem-ui',
     image: 'projects/vadem-ui.webp',
+    mobile: 'projects/vadem-ui-mobile.webp',
     name: 'Vadem UI',
     badge: { uk: 'Бібліотека · npm', en: 'Library · npm' },
     tagline: { uk: 'Власна Angular UI-бібліотека', en: 'My own Angular UI library' },
