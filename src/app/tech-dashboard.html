@@ -3,7 +3,7 @@
     <span class="summary__label">{{ t().core }}</span>
     <ul class="summary__chips">
       @for (c of core; track c.name) {
-        <li vdBadge variant="accent">{{ c.name }}</li>
+        <li vdBadge variant="accent"><pf-tech-icon [name]="c.name" />{{ c.name }}</li>
       }
     </ul>
   </div>
@@ -24,13 +24,7 @@
         @for (it of g.items; track it.name; let i = $index) {
           <li class="tile" [class.tile--core]="it.core" [style.--brand]="it.brand" [style.--i]="i">
             <span class="tile__logo" aria-hidden="true">
-              @if (it.logo) {
-                <svg viewBox="0 0 24 24"><path [attr.d]="it.logo.path" /></svg>
-              } @else if (it.image) {
-                <img [src]="it.image" alt="" width="22" height="22" />
-              } @else if (it.icon) {
-                <vd-icon [name]="it.icon" />
-              }
+              <pf-tech-icon [name]="it.name" />
             </span>
             <span class="tile__name">{{ it.name }}</span>
           </li>

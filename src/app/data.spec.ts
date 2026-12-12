@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { COPY, JOBS, PROJECTS } from './data';
+import { COPY, JOBS, KOPIYCHYNA, PROJECTS } from './data';
 
 const publicFile = (p: string) => resolve(process.cwd(), 'public', p);
 
@@ -20,14 +20,22 @@ describe('content data', () => {
     expect([...starts].sort().reverse()).toEqual(starts);
   });
 
-  it('gives every project three features, https links and existing screenshots', () => {
+  it('gives every project three features and https links', () => {
     for (const p of PROJECTS) {
       expect(p.features).toHaveLength(3);
       expect(p.links.every((l) => l.href.startsWith('https://'))).toBe(true);
       expect(p.links.filter((l) => l.primary)).toHaveLength(1);
+    }
+  });
+
+  it('ships the desktop and optional phone screenshots in both sizes', () => {
+    for (const p of [...PROJECTS, KOPIYCHYNA]) {
       expect(existsSync(publicFile(p.image))).toBe(true);
       expect(existsSync(publicFile(p.image.replace('.webp', '-640.webp')))).toBe(true);
-      if (p.mobile) expect(existsSync(publicFile(p.mobile.replace('.webp', '-390.webp')))).toBe(true);
+      if (p.mobile) {
+        expect(existsSync(publicFile(p.mobile))).toBe(true);
+        expect(existsSync(publicFile(p.mobile.replace('.webp', '-390.webp')))).toBe(true);
+      }
     }
   });
 

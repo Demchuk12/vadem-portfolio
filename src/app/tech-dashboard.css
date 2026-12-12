@@ -42,14 +42,12 @@
 }
 @keyframes pf-tile-in { from { opacity: 0; transform: translateY(6px) scale(0.97); } }
 .tile__logo {
+  --pf-tech-icon-size: 1.375rem;
   display: grid; place-items: center; inline-size: 2.5rem; block-size: 2.5rem; border-radius: var(--vd-radius-md);
   background: color-mix(in oklch, var(--tint) 14%, transparent);
   color: color-mix(in oklch, var(--tint) 65%, var(--vd-color-text));
   transition: transform var(--vd-duration-slow) var(--vd-ease-spring);
 }
-.tile__logo svg, .tile__logo img { inline-size: 1.375rem; block-size: 1.375rem; fill: currentColor; }
-.tile__logo vd-icon { inline-size: 1.25rem; block-size: 1.25rem; }
-.tile__logo img { object-fit: contain; }
 .tile__name { font-size: var(--vd-text-xs); line-height: 1.3; color: var(--vd-color-text-muted); }
 
 .tile--core { border-color: color-mix(in oklch, var(--vd-color-action) 45%, transparent); }
@@ -69,6 +67,6 @@
   .tiles, .group[data-group='backend'] .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--vd-space-1-5); }
   .tile { padding: var(--vd-space-2) var(--vd-space-1); gap: var(--vd-space-1-5); }
   .tile__logo { inline-size: 2rem; block-size: 2rem; }
-  .tile__logo svg, .tile__logo img { inline-size: 1.125rem; block-size: 1.125rem; }
+  .tile__logo { --pf-tech-icon-size: 1.125rem; }
   .tile__name { font-size: 0.6875rem; overflow-wrap: anywhere; }
 }

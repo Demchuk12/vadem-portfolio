@@ -44,7 +44,7 @@
     <p class="hero__lead">{{ t().hero.lead }}</p>
     <div class="hero__tags">
       @for (s of ['Angular', 'TypeScript', '.NET', 'PostgreSQL', 'SignalR']; track s) {
-        <span vdBadge variant="accent">{{ s }}</span>
+        <span vdBadge variant="accent"><pf-tech-icon [name]="s" />{{ s }}</span>
       }
     </div>
     <div class="hero__cta">
@@ -91,7 +91,7 @@
           </ul>
           <ul class="chips chips--tight">
             @for (s of j.stack; track s) {
-              <li vdBadge variant="accent">{{ s }}</li>
+              <li vdBadge variant="accent"><pf-tech-icon [name]="s" />{{ s }}</li>
             }
           </ul>
         </li>
@@ -115,6 +115,25 @@
     <pf-tech-dashboard [lang]="lang()" />
   </section>
 
+  <ng-template #projectPreview let-url="url" let-image="image" let-mobile="mobile" let-name="name">
+    <a class="case__media" pfReveal [href]="url" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+      <span class="browser">
+        <span class="browser__bar">
+          <span class="browser__dots"><i></i><i></i><i></i></span>
+          <span class="browser__url">{{ host(url) }}</span>
+        </span>
+        <img [src]="image" [attr.srcset]="image.replace('.webp', '-640.webp') + ' 640w, ' + image + ' 1280w'"
+             sizes="(min-width: 64rem) 36rem, calc(100vw - 2rem)" [alt]="t().shotAlt(name)" width="1280" height="800" loading="lazy" decoding="async" />
+      </span>
+      @if (mobile) {
+        <span class="phone">
+          <img [src]="mobile" [attr.srcset]="mobile.replace('.webp', '-390.webp') + ' 390w, ' + mobile + ' 780w'"
+               sizes="(min-width: 64rem) 9rem, 24vw" alt="" width="390" height="664" loading="lazy" decoding="async" />
+        </span>
+      }
+    </a>
+  </ng-template>
+
   <section class="sec wrap" id="projects" aria-labelledby="proj-h">
     <header class="sec__head" pfReveal>
       <h2 id="proj-h">{{ t().projTitle }}</h2>
@@ -123,24 +142,17 @@
     <div class="cases">
       @for (p of projects; track p.id; let i = $index) {
         <article class="case" [class.case--flip]="i % 2 === 1" [attr.aria-labelledby]="'case-' + p.id">
-          <a class="case__media" pfReveal [href]="p.links[0].href" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-            <span class="browser">
-              <span class="browser__bar">
-                <span class="browser__dots"><i></i><i></i><i></i></span>
-                <span class="browser__url">{{ host(p.links[0].href) }}</span>
-              </span>
-              <img [src]="p.image" [attr.srcset]="p.image.replace('.webp', '-640.webp') + ' 640w, ' + p.image + ' 1280w'"
-                   sizes="(min-width: 64rem) 36rem, calc(100vw - 2rem)" [alt]="t().shotAlt(p.name)" width="1280" height="800" loading="lazy" decoding="async" />
-            </span>
-            @if (p.mobile) {
-              <span class="phone">
-                <img [src]="p.mobile" [attr.srcset]="p.mobile.replace('.webp', '-390.webp') + ' 390w, ' + p.mobile + ' 780w'"
-                     sizes="(min-width: 64rem) 9rem, 24vw" alt="" width="390" height="664" loading="lazy" decoding="async" />
-              </span>
-            }
-          </a>
+          <ng-container
+            [ngTemplateOutlet]="projectPreview"
+            [ngTemplateOutletContext]="{ url: p.links[0].href, image: p.image, mobile: p.mobile, name: p.name }"
+          />
           <div class="case__body" pfReveal="80">
-            <span vdBadge variant="info">{{ tx(p.badge) }}</span>
+            <span vdBadge variant="info" class="case__badge">
+              @for (part of tx(p.badge).split(' · '); track part; let first = $first) {
+                @if (!first) { <span aria-hidden="true">·</span> }
+                <span class="case__badge-part"><pf-tech-icon [name]="part" />{{ part }}</span>
+              }
+            </span>
             <h3 class="case__title" [id]="'case-' + p.id">{{ p.name }}</h3>
             <p class="case__summary">{{ tx(p.summary) }}</p>
             <ul class="case__features">
@@ -150,7 +162,7 @@
             </ul>
             <ul class="chips chips--tight">
               @for (s of p.stack; track s) {
-                <li vdBadge>{{ s }}</li>
+                <li vdBadge><pf-tech-icon [name]="s" />{{ s }}</li>
               }
             </ul>
             <div class="case__links">
@@ -173,11 +185,12 @@
   </section>
 
   <section class="sec wrap" id="kopiychyna" aria-labelledby="kopiychyna-h">
-    <div vdCard class="case kopiychyna" pfReveal>
-      <div class="kopiychyna__art">
-        <img src="/projects/kopiychyna-icon.webp" alt="" width="256" height="256" loading="lazy" decoding="async" />
-      </div>
-      <div class="case__body">
+    <div class="case">
+      <ng-container
+        [ngTemplateOutlet]="projectPreview"
+        [ngTemplateOutletContext]="{ url: kopiychyna.url, image: kopiychyna.image, mobile: kopiychyna.mobile, name: tx(kopiychyna.name) }"
+      />
+      <div class="case__body" pfReveal="80">
         <h2 class="case__title" id="kopiychyna-h">{{ tx(kopiychyna.name) }}</h2>
         <p class="case__summary">{{ tx(kopiychyna.summary) }}</p>
         <ul class="case__features">
@@ -187,7 +200,7 @@
         </ul>
         <ul class="chips chips--tight">
           @for (technology of kopiychyna.stack; track technology) {
-            <li vdBadge>{{ technology }}</li>
+            <li vdBadge><pf-tech-icon [name]="technology" />{{ technology }}</li>
           }
         </ul>
         <div class="case__links">

@@ -3,6 +3,7 @@ import { VdBadge } from '@vadem/ui/badge';
 import { VdCard } from '@vadem/ui/card';
 import { VdIcon } from '@vadem/ui/icon';
 import type { Lang } from './data';
+import { PfTechIcon } from './tech-icon';
 import { PfReveal } from './reveal';
 import { TECH_GROUPS, luminance } from './stack';
 
@@ -13,7 +14,7 @@ const TEXT = {
 
 @Component({
   selector: 'pf-tech-dashboard',
-  imports: [PfReveal, VdBadge, VdCard, VdIcon],
+  imports: [PfTechIcon, PfReveal, VdBadge, VdCard, VdIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './tech-dashboard.html',
   styleUrl: './tech-dashboard.css',

@@ -1,4 +1,4 @@
-import { DOCUMENT } from '@angular/common';
+import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -33,6 +33,7 @@ import { PfCerts } from './certs';
 import { PfCvMenu } from './cv-menu';
 import { PfLiveDemoEn, PfLiveDemoUk } from './live-demo';
 import { PfReveal } from './reveal';
+import { PfTechIcon } from './tech-icon';
 import { PfTechDashboard } from './tech-dashboard';
 import { COPY, JOBS, KOPIYCHYNA, type Lang, PROFILE, PROJECTS, SITE } from './data';
 
@@ -57,6 +58,7 @@ function write(key: string, value: string): void {
 @Component({
   selector: 'pf-root',
   imports: [
+    NgTemplateOutlet,
     PfBrandIcon,
     PfCerts,
     PfCvMenu,
@@ -64,6 +66,7 @@ function write(key: string, value: string): void {
     PfLiveDemoUk,
     PfReveal,
     PfTechDashboard,
+    PfTechIcon,
     VdBadge,
     VdButton,
     VdCopyButton,

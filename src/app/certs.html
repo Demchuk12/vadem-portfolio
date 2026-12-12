@@ -29,7 +29,7 @@
       <h3 class="cert__title">{{ c.title }}</h3>
       <ul class="cert__skills">
         @for (s of c.skills; track s) {
-          <li vdBadge>{{ s }}</li>
+          <li vdBadge><pf-tech-icon [name]="s" />{{ s }}</li>
         }
       </ul>
       <span class="cert__id">{{ t().id }} · {{ c.credentialId }}</span>

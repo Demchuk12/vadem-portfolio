@@ -236,6 +236,8 @@ export const PROJECTS: Project[] = [
 
 export const KOPIYCHYNA = {
   name: { uk: 'Копійчина', en: 'Kopiychyna' },
+  image: 'projects/kopiychyna.webp',
+  mobile: 'projects/kopiychyna-mobile.webp',
   summary: {
     uk: 'Сімейний бюджет на двох за методом конвертів. Розподіляйте дохід між витратами й заощадженнями та стежте за спільним бюджетом.',
     en: 'An envelope budgeting app for two. Allocate income to spending and savings, and keep track of a shared household budget.',

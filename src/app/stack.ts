@@ -2,7 +2,7 @@ import type { VdIconName } from '@vadem/ui/icon';
 import {
   type SimpleIcon,
   siAngular, siClaude, siCss, siCypress, siDjango, siDocker, siDotnet, siExpress, siGit, siGooglegemini,
-  siHtml5, siIonic, siJasmine, siJavascript, siJenkins, siMaterialdesign, siNestjs, siNgrx, siNodedotjs,
+  siHtml5, siIonic, siJasmine, siJavascript, siMaterialdesign, siNestjs, siNgrx, siNodedotjs,
   siPostgresql, siPostman, siPrisma, siPython, siReact, siRedis, siSass, siSentry, siSupabase, siSvelte,
   siSwagger, siTailwindcss, siTelegram, siTimescale, siTypescript, siVuedotjs,
 } from 'simple-icons';
@@ -97,7 +97,7 @@ export const TECH_GROUPS: TechGroup[] = [
     items: [
       { name: 'Git', logo: siGit },
       { name: 'Docker', logo: siDocker },
-      { name: 'Jenkins', logo: siJenkins },
+      { name: 'Jenkins', image: '/tech/jenkins.svg' },
       { name: 'Postman', logo: siPostman },
       { name: 'Swagger', logo: siSwagger },
       { name: 'Sentry', logo: siSentry },

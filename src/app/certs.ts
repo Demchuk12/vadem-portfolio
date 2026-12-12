@@ -16,6 +16,7 @@ import { VdIcon } from '@vadem/ui/icon';
 import { type SimpleIcon, siAnthropic, siHuggingface } from 'simple-icons';
 import type { Lang } from './data';
 import { PfBrandIcon } from './brand-icon';
+import { PfTechIcon } from './tech-icon';
 import { PfReveal } from './reveal';
 import { luminance } from './stack';
 
@@ -67,7 +68,7 @@ const TEXT = {
  */
 @Component({
   selector: 'pf-certs',
-  imports: [PfBrandIcon, PfReveal, VdBadge, VdButton, VdIcon],
+  imports: [PfTechIcon, PfBrandIcon, PfReveal, VdBadge, VdButton, VdIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './certs.html',
   styleUrl: './certs.css',
