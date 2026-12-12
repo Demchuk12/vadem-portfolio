@@ -34,7 +34,7 @@ import { PfCvMenu } from './cv-menu';
 import { PfLiveDemoEn, PfLiveDemoUk } from './live-demo';
 import { PfReveal } from './reveal';
 import { PfTechDashboard } from './tech-dashboard';
-import { COPY, JOBS, type Lang, PROFILE, PROJECTS, SITE } from './data';
+import { COPY, JOBS, KOPIYCHYNA, type Lang, PROFILE, PROJECTS, SITE } from './data';
 
 type Theme = 'auto' | 'light' | 'dark';
 
@@ -92,6 +92,7 @@ export class App {
   protected readonly profile = PROFILE;
   protected readonly brandOf = brandOf;
   protected readonly projects = PROJECTS;
+  protected readonly kopiychyna = KOPIYCHYNA;
   protected readonly year = new Date().getFullYear();
 
   /**

@@ -151,6 +151,11 @@
   text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .browser img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
 
+.case.kopiychyna { display: grid; padding: clamp(1rem, 4vw, 3rem); }
+.kopiychyna__art { display: grid; place-items: center; min-block-size: clamp(10rem, 26vw, 20rem);
+  border-radius: var(--vd-radius-xl); background: var(--vd-color-surface-sunken); }
+.kopiychyna__art img { inline-size: clamp(6rem, 15vw, 12rem); block-size: auto; }
+
 /* Phone mockup overlaps the frame on the side facing the text. */
 .phone { position: absolute; inset-block-end: calc(var(--vd-space-6) * -1); inset-inline-end: -3%; inline-size: 24%;
   aspect-ratio: 390 / 664; overflow: hidden; border: 5px solid oklch(0.2 0.01 160); border-radius: 1.5rem;

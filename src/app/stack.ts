@@ -1,19 +1,19 @@
 import type { VdIconName } from '@vadem/ui/icon';
 import {
   type SimpleIcon,
-  siAngular, siClaude, siCss, siCypress, siDocker, siDotnet, siExpress, siGit, siGooglegemini,
-  siHtml5, siIonic, siJasmine, siJavascript, siJenkins, siMaterialdesign, siNgrx, siNodedotjs,
-  siPostgresql, siPostman, siReact, siReactivex, siRedis, siSass, siSentry, siSupabase, siSvelte,
-  siSwagger, siTailwindcss, siTimescale, siTypescript, siVuedotjs,
+  siAngular, siClaude, siCss, siCypress, siDjango, siDocker, siDotnet, siExpress, siGit, siGooglegemini,
+  siHtml5, siIonic, siJasmine, siJavascript, siJenkins, siMaterialdesign, siNestjs, siNgrx, siNodedotjs,
+  siPostgresql, siPostman, siPrisma, siPython, siReact, siRedis, siSass, siSentry, siSupabase, siSvelte,
+  siSwagger, siTailwindcss, siTelegram, siTimescale, siTypescript, siVuedotjs,
 } from 'simple-icons';
 import type { L10n } from './data';
 
-/** One tile: a brand logo (Simple Icons, CC0), a Vadem/Lucide icon, or a monogram when no logo exists. */
+/** One tile: a Simple Icons mark, a local image, or a Vadem icon. */
 export interface Tech {
   name: string;
   logo?: SimpleIcon;
   icon?: VdIconName;
-  mono?: string;
+  image?: string;
   /** Headline stack from the CV title. */
   core?: boolean;
 }
@@ -35,16 +35,16 @@ export const TECH_GROUPS: TechGroup[] = [
     items: [
       { name: 'Angular', logo: siAngular, core: true },
       { name: 'TypeScript', logo: siTypescript, core: true },
-      { name: 'RxJS', logo: siReactivex },
+      { name: 'RxJS', image: '/tech/rxjs.svg' },
       { name: 'Signals', icon: 'activity' },
       { name: 'NgRx', logo: siNgrx },
-      { name: 'NGXS', mono: 'NX' },
+      { name: 'NGXS', image: '/tech/ngxs.png' },
       { name: 'JavaScript', logo: siJavascript },
       { name: 'Vue.js', logo: siVuedotjs },
       { name: 'Svelte', logo: siSvelte },
       { name: 'React', logo: siReact },
       { name: 'Angular Material', logo: siMaterialdesign },
-      { name: 'Highcharts', mono: 'Hc' },
+      { name: 'Highcharts', image: '/tech/highcharts.svg' },
       { name: 'Ionic', logo: siIonic },
       { name: 'Tailwind CSS', logo: siTailwindcss },
       { name: 'SCSS', logo: siSass },
@@ -59,15 +59,20 @@ export const TECH_GROUPS: TechGroup[] = [
     icon: 'activity',
     items: [
       { name: '.NET 10', logo: siDotnet, core: true },
-      { name: 'C#', mono: 'C#' },
-      { name: 'SignalR', mono: 'SR', core: true },
+      { name: 'C#', image: '/tech/csharp.svg' },
+      { name: 'SignalR', image: '/tech/signalr.svg', core: true },
       { name: 'PostgreSQL', logo: siPostgresql, core: true },
       { name: 'TimescaleDB', logo: siTimescale },
       { name: 'Redis', logo: siRedis },
       { name: 'Node.js', logo: siNodedotjs },
       { name: 'Express', logo: siExpress },
+      { name: 'NestJS', logo: siNestjs },
+      { name: 'Python', logo: siPython },
+      { name: 'Django', logo: siDjango },
+      { name: 'Prisma', logo: siPrisma },
       { name: 'Supabase', logo: siSupabase },
       { name: 'REST APIs', icon: 'globe' },
+      { name: 'Telegram Bot API', logo: siTelegram },
     ],
   },
   {
@@ -97,8 +102,9 @@ export const TECH_GROUPS: TechGroup[] = [
       { name: 'Swagger', logo: siSwagger },
       { name: 'Sentry', logo: siSentry },
       { name: 'Jasmine', logo: siJasmine },
-      { name: 'Karma', mono: 'K' },
+      { name: 'Karma', image: '/tech/karma.svg' },
       { name: 'Cypress', logo: siCypress },
+      { name: 'Playwright', image: '/tech/playwright.svg' },
     ],
   },
   {
@@ -108,8 +114,10 @@ export const TECH_GROUPS: TechGroup[] = [
     icon: 'star',
     items: [
       { name: 'Claude', logo: siClaude },
-      { name: 'Codex', mono: 'Cx' },
+      { name: 'Codex', image: '/tech/codex.svg' },
       { name: 'Gemini API', logo: siGooglegemini },
+      { name: 'Google AI Studio', image: '/tech/google-ai-studio.svg' },
+      { name: 'LLM', image: '/tech/llm.svg' },
       { name: 'Refactoring', icon: 'pencil' },
       { name: 'Debugging', icon: 'search' },
       { name: 'Automation', icon: 'settings' },

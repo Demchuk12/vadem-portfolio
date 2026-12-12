@@ -2,9 +2,9 @@ import { brandOf } from './brand-icon';
 import { TECH_GROUPS, luminance } from './stack';
 
 describe('tech stack', () => {
-  it('gives every tile exactly one visual: logo, icon or monogram', () => {
+  it('gives every tile exactly one visual: logo, icon or image', () => {
     for (const item of TECH_GROUPS.flatMap((g) => g.items)) {
-      const visuals = [item.logo, item.icon, item.mono].filter(Boolean);
+      const visuals = [item.logo, item.icon, item.image].filter(Boolean);
       expect(visuals, item.name).toHaveLength(1);
     }
   });

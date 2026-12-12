@@ -234,6 +234,31 @@ export const PROJECTS: Project[] = [
   },
 ];
 
+export const KOPIYCHYNA = {
+  name: { uk: 'Копійчина', en: 'Kopiychyna' },
+  summary: {
+    uk: 'Сімейний бюджет на двох за методом конвертів. Розподіляйте дохід між витратами й заощадженнями та стежте за спільним бюджетом.',
+    en: 'An envelope budgeting app for two. Allocate income to spending and savings, and keep track of a shared household budget.',
+  },
+  features: [
+    {
+      uk: 'Витрати одразу оновлюють залишок у відповідному конверті',
+      en: 'Expenses update the balance of the corresponding envelope',
+    },
+    {
+      uk: 'Зміни синхронізуються в реальному часі для обох учасників',
+      en: 'Changes sync in real time for both people',
+    },
+    {
+      uk: 'Поради щодо бюджету й застосунок, який можна встановити на телефон або комп’ютер',
+      en: 'Budget insights and an app you can install on a phone or computer',
+    },
+  ],
+  stack: ['Angular 22', '@vadem/ui', 'Supabase', 'PostgreSQL', 'Playwright', 'PWA'],
+  url: 'https://kopiychyna.vercel.app',
+  source: 'https://github.com/Demchuk12/kopiychyna',
+} as const;
+
 export const COPY = {
   uk: {
     navLabel: 'Розділи сторінки',
@@ -260,6 +285,7 @@ export const COPY = {
     now: 'Зараз',
     showMore: (n: number) => `Показати ще ${n} ${n === 1 ? 'позицію' : n < 5 ? 'позиції' : 'позицій'}`,
     showLess: 'Згорнути',
+    openKopiychyna: 'Відкрити Копійчину',
     projTitle: 'Пет-проєкти',
     projLead: 'Те, що я будую для себе й друзів.',
     shotAlt: (name: string) => `Скріншот ${name}`,
@@ -310,6 +336,7 @@ export const COPY = {
     now: 'Current',
     showMore: (n: number) => `Show ${n} more ${n === 1 ? 'role' : 'roles'}`,
     showLess: 'Show less',
+    openKopiychyna: 'Open Kopiychyna',
     projTitle: 'Side projects',
     projLead: 'Things I build for myself and friends.',
     shotAlt: (name: string) => `${name} screenshot`,
