@@ -28,11 +28,12 @@ describe('App', () => {
     expect(more.getAttribute('aria-expanded')).toBe('true');
   });
 
-  it('offers both CVs and every contact channel', async () => {
+  it('offers every CV and every contact channel', async () => {
     const el = await render();
     const hrefs = [...el.querySelectorAll('a')].map((a) => a.getAttribute('href'));
     expect(hrefs).toContain('Vasyl_Demchuk_Frontend_Engineer_CV.pdf');
     expect(hrefs).toContain('Vasyl_Demchuk_Full_Stack_Engineer_CV.pdf');
+    expect(hrefs).toContain('Vasyl_Demchuk_AI_Native_Fullstack_Engineer_CV.pdf');
     expect(hrefs).toContain('mailto:vasyldemchuk1@gmail.com');
     expect(hrefs).toContain('https://t.me/inseyul');
   });
