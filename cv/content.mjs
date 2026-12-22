@@ -251,4 +251,4 @@ export const EDUCATION = {
   school: 'Ternopil Ivan Puluj National Technical University',
   degrees: "Master's in Cyber Security, Bachelor's in Computer Science, Junior Specialist in Computer Science",
 };
-export const LANGUAGES = 'Ukrainian: Fluent | English: Intermediate+';
+export const LANGUAGES = 'Ukrainian: Fluent | English: B2';

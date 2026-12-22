@@ -275,7 +275,7 @@ export const COPY = {
     nav: { about: 'Про мене', stack: 'Стек', experience: 'Досвід', projects: 'Проєкти', contact: 'Контакти' },
     hero: {
       eyebrow: 'Відкритий до пропозицій',
-      facts: ['Україна', 'Віддалено', 'UTC+2', 'Англійська: Intermediate+', 'Магістр, кібербезпека'],
+      facts: ['Україна', 'Віддалено', 'UTC+2', 'Англійська: B2', 'Магістр, кібербезпека'],
       lead: 'Розробляю застосунки на Angular для бізнесу й моніторингу виробництва в реальному часі. Веду два продукти: автоматизацію заводу та HR/CRM-платформу. Автор @vadem/ui, бібліотеки компонентів, на якій побудовано цей сайт.',
       cta: 'Написати мені',
     },
@@ -301,7 +301,7 @@ export const COPY = {
     langsTitle: 'Мови',
     langs: [
       { name: 'Українська', level: 'Вільно' },
-      { name: 'Англійська', level: 'Intermediate+' },
+      { name: 'Англійська', level: 'B2' },
     ],
     contactTitle: 'Давайте працювати разом',
     copyEmail: 'Скопіювати email',
@@ -325,7 +325,7 @@ export const COPY = {
     nav: { about: 'About', stack: 'Stack', experience: 'Experience', projects: 'Projects', contact: 'Contact' },
     hero: {
       eyebrow: 'Open to work',
-      facts: ['Ukraine', 'Remote', 'UTC+2', 'English: Intermediate+', "Master's, Cyber Security"],
+      facts: ['Ukraine', 'Remote', 'UTC+2', 'English: B2', "Master's, Cyber Security"],
       lead: 'I build Angular applications for business and real-time factory monitoring. I lead two products: factory automation and an HR/CRM platform. I also wrote @vadem/ui, the component library behind this site.',
       cta: 'Get in touch',
     },
@@ -351,7 +351,7 @@ export const COPY = {
     langsTitle: 'Languages',
     langs: [
       { name: 'Ukrainian', level: 'Fluent' },
-      { name: 'English', level: 'Intermediate+' },
+      { name: 'English', level: 'B2' },
     ],
     contactTitle: "Let's work together",
     copyEmail: 'Copy email',
