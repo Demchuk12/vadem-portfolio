@@ -17,14 +17,16 @@ describe('App', () => {
     expect(el.querySelector('h1')?.textContent).toContain('Vasyl Demchuk');
   });
 
-  it('shows three roles until "show more" is pressed', async () => {
+  it('lists every role and shows the details of older ones on request', async () => {
     const el = await render();
-    expect(el.querySelectorAll('.vd-timeline-item')).toHaveLength(3);
+    expect(el.querySelectorAll('.vd-timeline-item')).toHaveLength(6);
+    expect(el.querySelector('.jobs')?.textContent).toContain('PrivatBank');
+    expect(el.querySelectorAll('.jobs .points')).toHaveLength(3);
     const more = el.querySelector<HTMLButtonElement>('.more button')!;
     expect(more.getAttribute('aria-expanded')).toBe('false');
     more.click();
     TestBed.tick();
-    expect(el.querySelectorAll('.vd-timeline-item')).toHaveLength(6);
+    expect(el.querySelectorAll('.jobs .points')).toHaveLength(6);
     expect(more.getAttribute('aria-expanded')).toBe('true');
   });
 
@@ -60,7 +62,25 @@ describe('App', () => {
   it('orders the page sections like the navigation, projects before the stack', async () => {
     const el = await render();
     const ids = [...el.querySelectorAll('main > section[id]')].map((s) => s.id).filter((id) => id !== 'top');
-    expect(ids).toEqual(['experience', 'projects', 'stack', 'contact']);
+    expect(ids).toEqual(['experience', 'projects', 'stack', 'certs', 'education', 'contact']);
+  });
+
+  it('links to the library site in the page language', async () => {
+    const el = await render();
+    const library = () => el.querySelector<HTMLAnchorElement>('#projects .case__links a')?.href;
+    expect(library()).toBe('https://demchuk12.github.io/vadem-ui-angular/');
+    await TestBed.inject(Router).navigateByUrl('/uk');
+    TestBed.tick();
+    expect(library()).toBe('https://demchuk12.github.io/vadem-ui-angular/uk/');
+  });
+
+  it('pauses and resumes the hero monitor', async () => {
+    const el = await render();
+    const button = el.querySelector<HTMLButtonElement>('.demo__state button')!;
+    expect(button.textContent?.trim()).toBe('Pause');
+    button.click();
+    TestBed.tick();
+    expect(button.textContent?.trim()).toBe('Resume');
   });
 
   it('gives products a logo and leaves concepts as text', async () => {

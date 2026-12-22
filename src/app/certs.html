@@ -4,17 +4,17 @@
     <p>{{ t().lead }}</p>
   </div>
   <div class="head__nav">
-    <button vdButton iconOnly variant="secondary" [aria-label]="t().prev" [disabled]="atStart()" (click)="scroll(-1)">
+    <button #prev vdButton iconOnly variant="secondary" [aria-label]="t().prev" [disabled]="atStart()" (click)="scroll(-1)">
       <vd-icon name="chevron-left" />
     </button>
-    <button vdButton iconOnly variant="secondary" [aria-label]="t().next" [disabled]="atEnd()" (click)="scroll(1)">
+    <button #next vdButton iconOnly variant="secondary" [aria-label]="t().next" [disabled]="atEnd()" (click)="scroll(1)">
       <vd-icon name="chevron-right" />
     </button>
   </div>
 </header>
 
 <ul class="track" #track role="list" [attr.aria-label]="t().list" tabindex="0" [class.track--start]="atStart()" [class.track--end]="atEnd()">
-  @for (c of certs; track c.credentialId; let i = $index) {
+  @for (c of certs; track c.title; let i = $index) {
     <li class="cert" [style.--brand]="c.brand" [style.--brand-fg]="c.fg" [pfReveal]="i * 60">
       <div class="cert__top">
         <span class="cert__logo" aria-hidden="true">
@@ -32,7 +32,6 @@
           <li vdBadge><pf-tech-icon [name]="s" />{{ s }}</li>
         }
       </ul>
-      <span class="cert__id">{{ t().id }} · {{ c.credentialId }}</span>
     </li>
   }
 </ul>

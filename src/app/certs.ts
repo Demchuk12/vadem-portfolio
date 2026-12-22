@@ -28,7 +28,6 @@ interface Cert {
   logo: SimpleIcon;
   /** ISO month for <time>. */
   issued: string;
-  credentialId: string;
   skills: string[];
 }
 
@@ -36,31 +35,31 @@ interface Cert {
 const CERTS: Cert[] = [
   {
     title: 'AI Agents Fundamentals', issuer: 'Hugging Face', logo: siHuggingface,
-    issued: '2026-09', credentialId: 'demchuk', skills: ['AI', 'LLM'],
+    issued: '2026-09', skills: ['AI', 'LLM'],
   },
   {
     series: 'Claude Academy', title: 'Model Context Protocol: Advanced topics', issuer: 'Anthropic', logo: siAnthropic,
-    issued: '2026-09', credentialId: '0618635b28281d3a041ffb7fa009c7dc', skills: ['Claude MCP', 'AI'],
+    issued: '2026-09', skills: ['Claude MCP', 'AI'],
   },
   {
     series: 'Claude Academy', title: 'Introduction to Model Context Protocol', issuer: 'Anthropic', logo: siAnthropic,
-    issued: '2026-09', credentialId: '9781822d36f545d2b8e61d5de4beca98', skills: ['Claude MCP', 'AI'],
+    issued: '2026-09', skills: ['Claude MCP', 'AI'],
   },
   {
     series: 'Claude Academy', title: 'Claude Code in action', issuer: 'Anthropic', logo: siAnthropic,
-    issued: '2026-09', credentialId: '04c6828d815fa1892fdf7ff9d06f8af4', skills: ['Claude Code', 'AI'],
+    issued: '2026-09', skills: ['Claude Code', 'AI'],
   },
   {
     series: 'Claude Academy', title: 'Claude 101', issuer: 'Anthropic', logo: siAnthropic,
-    issued: '2026-09', credentialId: '760f73a1deec7f402bb68e00100f0e42', skills: ['Claude Code', 'AI'],
+    issued: '2026-09', skills: ['Claude Code', 'AI'],
   },
 ];
 
 const TEXT = {
   uk: { title: 'Сертифікати', lead: 'AI-агенти, MCP і Claude Code: курси Anthropic та Hugging Face.', prev: 'Попередні', next: 'Наступні',
-        all: 'Усі на LinkedIn', id: 'ID', list: 'Сертифікати', month: 'вер 2026' },
+        all: 'Усі на LinkedIn', list: 'Сертифікати', month: 'вер 2026' },
   en: { title: 'Certifications', lead: 'AI agents, MCP and Claude Code: courses by Anthropic and Hugging Face.', prev: 'Previous', next: 'Next',
-        all: 'All on LinkedIn', id: 'ID', list: 'Certifications', month: 'Sep 2026' },
+        all: 'All on LinkedIn', list: 'Certifications', month: 'Sep 2026' },
 } as const;
 
 /**
@@ -87,6 +86,8 @@ export class PfCerts {
   protected readonly allUrl = computed(() => this.linkedin().replace(/\/$/, '') + '/details/certifications/');
 
   private readonly track = viewChild.required<ElementRef<HTMLElement>>('track');
+  private readonly prev = viewChild.required<string, ElementRef<HTMLElement>>('prev', { read: ElementRef });
+  private readonly next = viewChild.required<string, ElementRef<HTMLElement>>('next', { read: ElementRef });
   protected readonly atStart = signal(true);
   protected readonly atEnd = signal(false);
 
@@ -95,8 +96,15 @@ export class PfCerts {
     afterNextRender(() => {
       const el = this.track().nativeElement;
       const sync = () => {
-        this.atStart.set(el.scrollLeft <= 4);
-        this.atEnd.set(el.scrollLeft + el.clientWidth >= el.scrollWidth - 4);
+        const atStart = el.scrollLeft <= 4;
+        const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
+        // A focused arrow is about to be disabled, which would drop focus: hand it to the list.
+        const focused = el.ownerDocument.activeElement;
+        if ((atStart && focused === this.prev().nativeElement) || (atEnd && focused === this.next().nativeElement)) {
+          el.focus({ preventScroll: true });
+        }
+        this.atStart.set(atStart);
+        this.atEnd.set(atEnd);
       };
       sync();
       el.addEventListener('scroll', sync, { passive: true });

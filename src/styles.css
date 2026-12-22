@@ -7,7 +7,6 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
   background-color: var(--vd-color-bg);
   background-image: radial-gradient(
     64rem 30rem at 50% -8rem,
@@ -15,6 +14,14 @@ html {
     transparent
   );
   background-repeat: no-repeat;
+}
+
+/* Room for the sticky header and the phone tab bar. Set on the targets, not as scroll-padding on html:
+   with that, focusing a control inside the sticky header scrolls the page. */
+main [id],
+:is(main, footer) :is(a, button, input, [tabindex]) { scroll-margin-block-start: 5rem; }
+@media (max-width: 52rem) {
+  :is(main, footer) :is(a, button, input, [tabindex]) { scroll-margin-block-end: 6rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -32,12 +39,12 @@ html {
   :root[data-theme='auto'] .logo--light { display: inline; }
 }
 
-/* Image logos in the stack are gray like the rest; these four are too dark for the dark page as they are. */
-.tech pf-tech-icon img { filter: grayscale(1); }
-.tech img:is([src*='rxjs'], [src*='ngxs'], [src*='jenkins'], [src*='playwright']) { filter: grayscale(1) brightness(2); }
-:root[data-theme='light'] .tech pf-tech-icon img { filter: grayscale(1) brightness(0.8); }
+/* Image logos are gray like the rest (the Vadem mark keeps its colors); these four are too dark for the dark page as they are. */
+pf-tech-icon img:not([src^='/brand/']) { filter: grayscale(1); }
+pf-tech-icon img:is([src*='rxjs'], [src*='ngxs'], [src*='jenkins'], [src*='playwright']) { filter: grayscale(1) brightness(2); }
+:root[data-theme='light'] pf-tech-icon img:not([src^='/brand/']) { filter: grayscale(1) brightness(0.8); }
 @media (prefers-color-scheme: light) {
-  :root[data-theme='auto'] .tech pf-tech-icon img { filter: grayscale(1) brightness(0.8); }
+  :root[data-theme='auto'] pf-tech-icon img:not([src^='/brand/']) { filter: grayscale(1) brightness(0.8); }
 }
 
 /* ---------- Motion (durations collapse to 0 under reduced motion via Vadem tokens) ---------- */
@@ -82,15 +89,34 @@ html {
   .tabbar__item vd-icon { inline-size: 1.25rem; block-size: 1.25rem; }
 }
 
-/* Phones: three stats share one row; subgrid lines up their labels, values and captions. */
+/* Subgrid lines up the labels, values and captions of the three stats when a label wraps. */
+.stats__item,
+.stats__item .vd-stat__list {
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: var(--vd-space-1);
+}
+/* Phones: the three stats share one row. */
 @media (max-width: 40rem) {
-  .stats__item,
-  .stats__item .vd-stat__list {
-    grid-row: span 3;
-    grid-template-rows: subgrid;
-    row-gap: var(--vd-space-1);
-  }
   .stats__item { --vd-stat-value-size: var(--vd-text-xl); }
   .stats__item .vd-stat__label { font-size: var(--vd-text-xs); }
   .stats__item .vd-stat__meta { align-content: start; }
+}
+
+/* Print and "Save as PDF": all sections, dark text on white, no screen-only controls. */
+@media print {
+  :root { color-scheme: light !important; }
+  html { background: none; }
+  :root.js .reveal { opacity: 1; transform: none; }
+  .top, .tabbar, .skip, .more, .hero__demo, .hero__projects, .head__nav { display: none !important; }
+  .hero--enter > * { animation: none !important; }
+  .vd-button[data-variant='primary'] { border: 1px solid; background: none; color: inherit; box-shadow: none; }
+  .cases { display: block !important; }
+  .case { display: block !important; margin-block-end: var(--vd-space-6); }
+  .case__media { display: none !important; }
+  .case, .cert, .contact__box, .points > li { break-inside: avoid; }
+  .sec { padding-block: var(--vd-space-6); }
+  .sec__head { break-inside: avoid; }
+  .sec__head, .vd-timeline-item h3 { break-after: avoid; }
+  .track { grid-auto-flow: row !important; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible !important; mask-image: none !important; }
 }

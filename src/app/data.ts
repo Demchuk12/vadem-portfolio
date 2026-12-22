@@ -21,14 +21,15 @@ export interface Project {
   image: L10n;
   /** Optional phone screenshot: `<id>[-en]-mobile.webp` (780×1328) and `<id>[-en]-mobile-390.webp`. */
   mobile?: L10n;
-  badge: L10n;
+  /** Shown above the name. */
   tagline: L10n;
   /** One or two sentences: what it is and who it is for. */
   summary: L10n;
   /** Three key facts, shown as a checklist. */
   features: L10n[];
   stack: string[];
-  links: { label: L10n; href: string; primary?: boolean }[];
+  /** `href` is per language where the target site has a page for each. */
+  links: { label: L10n; href: string | L10n; primary?: boolean }[];
 }
 
 /** Production origin, for canonical / hreflang / Open Graph URLs. */
@@ -176,7 +177,6 @@ export const PROJECTS: Project[] = [
     image: { uk: 'projects/vadem-ui.webp', en: 'projects/vadem-ui-en.webp' },
     mobile: { uk: 'projects/vadem-ui-mobile.webp', en: 'projects/vadem-ui-en-mobile.webp' },
     name: { uk: 'Vadem UI', en: 'Vadem UI' },
-    badge: { uk: 'Бібліотека · npm', en: 'Library · npm' },
     tagline: { uk: 'Власна Angular UI-бібліотека', en: 'My own Angular UI library' },
     summary: {
       uk: 'Моя Angular UI-бібліотека, опублікована в npm як @vadem/ui. На ній зроблено цей сайт, Vadem Quiz і Копійчину.',
@@ -185,11 +185,15 @@ export const PROJECTS: Project[] = [
     features: [
       { uk: '70+ компонентів на signals і OnPush', en: '70+ components built on signals and OnPush' },
       { uk: 'Темна й світла теми на дизайн-токенах', en: 'Dark and light themes from design tokens' },
-      { uk: 'Доступність за WAI-ARIA, клавіатура, локалі EN/UK', en: 'WAI-ARIA accessibility, keyboard support, EN/UK locales' },
+      { uk: 'Доступність за WAI-ARIA, клавіатура, українська й англійська', en: 'WAI-ARIA accessibility, keyboard support, English and Ukrainian' },
     ],
     stack: ['Angular 22', 'TypeScript', 'CSS tokens', 'Playwright', 'npm'],
     links: [
-      { label: { uk: 'Сайт і галерея', en: 'Site & gallery' }, href: 'https://demchuk12.github.io/vadem-ui-angular/gallery/', primary: true },
+      {
+        label: { uk: 'Сайт бібліотеки', en: 'Library site' },
+        href: { uk: 'https://demchuk12.github.io/vadem-ui-angular/uk/', en: 'https://demchuk12.github.io/vadem-ui-angular/' },
+        primary: true,
+      },
       { label: { uk: 'npm', en: 'npm' }, href: 'https://www.npmjs.com/package/@vadem/ui' },
       { label: { uk: 'GitHub', en: 'GitHub' }, href: 'https://github.com/Demchuk12/vadem-ui-angular' },
     ],
@@ -199,10 +203,9 @@ export const PROJECTS: Project[] = [
     image: { uk: 'projects/vadem-quiz.webp', en: 'projects/vadem-quiz-en.webp' },
     mobile: { uk: 'projects/vadem-quiz-mobile.webp', en: 'projects/vadem-quiz-en-mobile.webp' },
     name: { uk: 'Vadem Quiz', en: 'Vadem Quiz' },
-    badge: { uk: 'AI · Realtime · PWA', en: 'AI · Realtime · PWA' },
     tagline: { uk: 'Живий квіз для друзів з AI-генерацією', en: 'Live quiz board game with AI generation' },
     summary: {
-      uk: 'Квіз-гра для компанії друзів: ведучий запускає питання, гравці тиснуть кнопку з телефонів, а табло йде в Discord-стрім.',
+      uk: 'Квіз-гра для компанії друзів: ведучий запускає питання, гравці тиснуть кнопку з телефонів, а табло транслюється в Discord.',
       en: 'A quiz board game for friends: the host opens a question, players buzz in from their phones, and the board goes to a Discord stream.',
     },
     features: [
@@ -221,7 +224,6 @@ export const PROJECTS: Project[] = [
     image: { uk: 'projects/tourist-report.webp', en: 'projects/tourist-report-en.webp' },
     mobile: { uk: 'projects/tourist-report-mobile.webp', en: 'projects/tourist-report-en-mobile.webp' },
     name: { uk: 'Tourist Report', en: 'Tourist Report' },
-    badge: { uk: 'SvelteKit · PWA', en: 'SvelteKit · PWA' },
     tagline: { uk: 'Звітність для керівників туристичних груп', en: 'Reporting for tour group leaders' },
     summary: {
       uk: 'Робочий інструмент для керівників туристичних груп: тури, туристи й екскурсії, готові до звітності.',
@@ -229,8 +231,8 @@ export const PROJECTS: Project[] = [
     },
     features: [
       { uk: 'Календар турів і глобальний пошук (Ctrl+K)', en: 'Tour calendar and global search (Ctrl+K)' },
-      { uk: 'Розрахунок по туру і друкований звіт у PDF', en: 'Per-tour totals and a printable PDF report' },
-      { uk: 'Працює офлайн: IndexedDB і PWA, локалізація UA/EN', en: 'Works offline: IndexedDB and PWA, UA/EN localization' },
+      { uk: 'Підсумки за кожним туром і звіт у PDF для друку', en: 'Per-tour totals and a printable PDF report' },
+      { uk: 'Працює офлайн: IndexedDB і PWA, українська й англійська', en: 'Works offline: IndexedDB and PWA, English and Ukrainian' },
     ],
     stack: ['SvelteKit 5', 'TypeScript', 'IndexedDB', 'Paraglide', 'PWA'],
     links: [
@@ -243,7 +245,6 @@ export const PROJECTS: Project[] = [
     image: { uk: 'projects/kopiychyna.webp', en: 'projects/kopiychyna-en.webp' },
     mobile: { uk: 'projects/kopiychyna-mobile.webp', en: 'projects/kopiychyna-en-mobile.webp' },
     name: { uk: 'Копійчина', en: 'Kopiychyna' },
-    badge: { uk: 'Realtime · PWA', en: 'Realtime · PWA' },
     tagline: { uk: 'Сімейний бюджет за методом конвертів', en: 'Envelope budgeting for a household' },
     summary: {
       uk: 'Сімейний бюджет на двох за методом конвертів. Розподіляйте дохід між витратами й заощадженнями та стежте за спільним бюджетом.',
@@ -269,14 +270,14 @@ export const COPY = {
   uk: {
     navLabel: 'Розділи сторінки',
     metaTitle: 'Vasyl Demchuk — Frontend / Full Stack інженер',
+    ogAlt: 'Vasyl Demchuk, Frontend / Full Stack інженер. Автор @vadem/ui',
     metaDescription: 'Vasyl Demchuk, Frontend / Full Stack інженер: Angular, TypeScript, .NET, PostgreSQL, SignalR. Досвід, проєкти та CV.',
     nav: { about: 'Про мене', stack: 'Стек', experience: 'Досвід', projects: 'Проєкти', contact: 'Контакти' },
     hero: {
       eyebrow: 'Відкритий до пропозицій',
-      facts: ['Україна', 'Remote', 'UTC+2', 'English: Intermediate+', 'Магістр, кібербезпека'],
-      lead: 'Будую складні вебзастосунки: від CRM і банкінгу до моніторингу заводу в реальному часі. Сильна база в Angular і TypeScript, а останнім часом ще й .NET, PostgreSQL та SignalR.',
+      facts: ['Україна', 'Віддалено', 'UTC+2', 'Англійська: Intermediate+', 'Магістр, кібербезпека'],
+      lead: 'Розробляю застосунки на Angular для бізнесу й моніторингу виробництва в реальному часі. Веду два продукти: автоматизацію заводу та HR/CRM-платформу. Автор @vadem/ui, бібліотеки компонентів, на якій побудовано цей сайт.',
       cta: 'Написати мені',
-      cv: 'Мої проєкти',
     },
     stats: [
       { label: 'Років досвіду', value: '5+', caption: 'комерційна розробка' },
@@ -284,13 +285,13 @@ export const COPY = {
       { label: 'Версії Angular', value: '12–22', caption: 'у продакшені' },
     ],
     stackTitle: 'Технологічний стек',
-    stackLead: 'Те, з чим працюю щодня, і те, з чим впевнено працюю за потреби.',
+    stackLead: 'Щоденні інструменти й ті, якими впевнено користуюся за потреби.',
     expTitle: 'Досвід',
     expLead: 'Від новіших до старіших позицій.',
     expLabel: 'Історія роботи',
     now: 'Зараз',
-    showMore: (n: number) => `Показати ще ${n} ${n === 1 ? 'позицію' : n < 5 ? 'позиції' : 'позицій'}`,
-    showLess: 'Згорнути',
+    showMore: 'Деталі попередніх позицій',
+    showLess: 'Згорнути деталі',
     projTitle: 'Пет-проєкти',
     projLead: 'Те, що я будую для себе й друзів.',
     shotAlt: (name: string) => `Скріншот ${name}`,
@@ -300,7 +301,7 @@ export const COPY = {
     langsTitle: 'Мови',
     langs: [
       { name: 'Українська', level: 'Вільно' },
-      { name: 'English', level: 'Intermediate+' },
+      { name: 'Англійська', level: 'Intermediate+' },
     ],
     contactTitle: 'Давайте працювати разом',
     copyEmail: 'Скопіювати email',
@@ -319,14 +320,14 @@ export const COPY = {
   en: {
     navLabel: 'Page sections',
     metaTitle: 'Vasyl Demchuk — Frontend / Full Stack Engineer',
+    ogAlt: 'Vasyl Demchuk, Frontend / Full Stack Engineer. Author of @vadem/ui',
     metaDescription: 'Vasyl Demchuk, Frontend / Full Stack Engineer: Angular, TypeScript, .NET, PostgreSQL, SignalR. Experience, side projects and CV.',
     nav: { about: 'About', stack: 'Stack', experience: 'Experience', projects: 'Projects', contact: 'Contact' },
     hero: {
       eyebrow: 'Open to work',
       facts: ['Ukraine', 'Remote', 'UTC+2', 'English: Intermediate+', "Master's, Cyber Security"],
-      lead: 'I build complex web applications, from CRM and banking to real-time factory monitoring. A strong Angular and TypeScript foundation, recently extended with .NET, PostgreSQL and SignalR.',
+      lead: 'I build Angular applications for business and real-time factory monitoring. I lead two products: factory automation and an HR/CRM platform. I also wrote @vadem/ui, the component library behind this site.',
       cta: 'Get in touch',
-      cv: 'See my projects',
     },
     stats: [
       { label: 'Years of experience', value: '5+', caption: 'commercial development' },
@@ -339,8 +340,8 @@ export const COPY = {
     expLead: 'Most recent first.',
     expLabel: 'Work history',
     now: 'Current',
-    showMore: (n: number) => `Show ${n} more ${n === 1 ? 'role' : 'roles'}`,
-    showLess: 'Show less',
+    showMore: 'Details of earlier roles',
+    showLess: 'Hide details',
     projTitle: 'Side projects',
     projLead: 'Things I build for myself and friends.',
     shotAlt: (name: string) => `${name} screenshot`,

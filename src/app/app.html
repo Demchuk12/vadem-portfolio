@@ -51,6 +51,9 @@
       <a vdButton variant="primary" size="lg" [href]="'mailto:' + profile.email">
         <vd-icon slot="start" name="mail" />{{ t().hero.cta }}
       </a>
+      <a vdButton size="lg" class="hero__projects" [href]="anchor('projects')">
+        {{ t().nav.projects }}<vd-icon slot="end" name="arrow-down" />
+      </a>
       <pf-cv-menu [lang]="lang()" />
       <span class="hero__social">
         <a vdButton variant="ghost" size="lg" [href]="profile.github" target="_blank" rel="noopener"><pf-brand-icon slot="start" name="github" />GitHub</a>
@@ -80,31 +83,31 @@
       <p>{{ t().expLead }}</p>
     </header>
     <ol vdTimeline class="jobs" [label]="t().expLabel">
-      @for (j of shownJobs(); track j.company) {
+      @for (j of jobs(); track j.company; let i = $index) {
         <li vdTimelineItem pfReveal [class.job--current]="j.current" [statusLabel]="j.current ? t().now + ' · ' + j.productText : j.productText">
           <time vdTimelineTime [attr.datetime]="j.datetime">{{ j.periodText }}</time>
           <h3 vdTimelineTitle>{{ j.roleText }} · <span class="co">{{ j.company }}</span></h3>
-          <ul class="points">
-            @for (p of j.points; track p) {
-              <li>{{ p }}</li>
-            }
-          </ul>
-          <ul class="chips chips--tight">
-            @for (s of j.stack; track s) {
-              <li vdBadge><pf-tech-icon [name]="s" />{{ s }}</li>
-            }
-          </ul>
+          @if (i < detailedJobsCount || showAllJobs()) {
+            <ul class="points">
+              @for (p of j.points; track p) {
+                <li>{{ p }}</li>
+              }
+            </ul>
+            <ul class="chips chips--tight">
+              @for (s of j.stack; track s) {
+                <li vdBadge><pf-tech-icon [name]="s" />{{ s }}</li>
+              }
+            </ul>
+          }
         </li>
       }
     </ol>
-    @if (hiddenJobsCount() > 0) {
-      <div class="more">
-        <button vdButton variant="ghost" (click)="showAllJobs.set(!showAllJobs())" [attr.aria-expanded]="showAllJobs()">
-          {{ showAllJobs() ? t().showLess : t().showMore(hiddenJobsCount()) }}
-          <vd-icon slot="end" [name]="showAllJobs() ? 'chevron-up' : 'chevron-down'" />
-        </button>
-      </div>
-    }
+    <div class="more">
+      <button vdButton variant="ghost" (click)="toggleJobs($event)" [attr.aria-expanded]="showAllJobs()">
+        {{ showAllJobs() ? t().showLess : t().showMore }}
+        <vd-icon slot="end" [name]="showAllJobs() ? 'chevron-up' : 'chevron-down'" />
+      </button>
+    </div>
   </section>
 
   <ng-template #projectPreview let-url="url" let-image="image" let-mobile="mobile" let-name="name">
@@ -136,16 +139,13 @@
         <article class="case" [class.case--flip]="i % 2 === 1" [attr.aria-labelledby]="'case-' + p.id">
           <ng-container
             [ngTemplateOutlet]="projectPreview"
-            [ngTemplateOutletContext]="{ url: p.links[0].href, image: tx(p.image), mobile: p.mobile && tx(p.mobile), name: tx(p.name) }"
+            [ngTemplateOutletContext]="{ url: url(p.links[0].href), image: tx(p.image), mobile: p.mobile && tx(p.mobile), name: tx(p.name) }"
           />
           <div class="case__body" pfReveal="80">
-            <span vdBadge variant="info" class="case__badge">
-              @for (part of tx(p.badge).split(' · '); track part; let first = $first) {
-                @if (!first) { <span aria-hidden="true">·</span> }
-                <span class="case__badge-part"><pf-tech-icon [name]="part" />{{ part }}</span>
-              }
-            </span>
-            <h3 class="case__title" [id]="'case-' + p.id">{{ tx(p.name) }}</h3>
+            <div class="case__head">
+              <h3 class="case__title" [id]="'case-' + p.id">{{ tx(p.name) }}</h3>
+              <p class="case__tagline">{{ tx(p.tagline) }}</p>
+            </div>
             <p class="case__summary">{{ tx(p.summary) }}</p>
             <ul class="case__features">
               @for (f of p.features; track $index) {
@@ -158,13 +158,13 @@
               }
             </ul>
             <div class="case__links">
-              @for (l of p.links; track l.href) {
-                <a vdButton [variant]="l.primary ? 'primary' : 'secondary'" [href]="l.href" target="_blank" rel="noopener">
-                  @if (brandOf(l.href); as b) {
+              @for (l of p.links; track $index) {
+                <a vdButton [variant]="l.primary ? 'primary' : 'secondary'" [href]="url(l.href)" target="_blank" rel="noopener">
+                  @if (brandOf(url(l.href)); as b) {
                     <pf-brand-icon slot="start" [name]="b" />
                   }
                   {{ tx(l.label) }}
-                  @if (!brandOf(l.href)) {
+                  @if (!brandOf(url(l.href))) {
                     <vd-icon slot="end" name="external-link" />
                   }
                 </a>
@@ -184,11 +184,11 @@
     <pf-tech-stack [lang]="lang()" />
   </section>
 
-  <section class="sec wrap" aria-labelledby="certs-h">
+  <section class="sec wrap" id="certs" aria-labelledby="certs-h">
     <pf-certs [lang]="lang()" [linkedin]="profile.linkedin" />
   </section>
 
-  <section class="sec wrap" aria-labelledby="edu-h">
+  <section class="sec wrap" id="education" aria-labelledby="edu-h">
     <header class="sec__head" pfReveal><h2 id="edu-h">{{ t().eduTitle }}</h2></header>
     <div class="edu">
       <article vdCard pfReveal>
@@ -219,11 +219,13 @@
       <h2 id="contact-h">{{ t().contactTitle }}</h2>
       <p>{{ t().contactLead }}</p>
       <div class="hero__cta">
-        <a vdButton variant="primary" size="lg" [href]="'mailto:' + profile.email">
-          <vd-icon slot="start" name="mail" />{{ profile.email }}
-        </a>
-        <vd-copy-button iconOnly size="lg" [value]="profile.email" [label]="t().copyEmail" [copiedLabel]="t().copied"
-                        [copyingLabel]="t().copying" [errorLabel]="t().copyError" [errorMessage]="t().copyErrorMsg" />
+        <span class="contact__mail">
+          <a vdButton variant="primary" size="lg" [href]="'mailto:' + profile.email">
+            <vd-icon slot="start" name="mail" />{{ profile.email }}
+          </a>
+          <vd-copy-button iconOnly size="lg" [value]="profile.email" [label]="t().copyEmail" [copiedLabel]="t().copied"
+                          [copyingLabel]="t().copying" [errorLabel]="t().copyError" [errorMessage]="t().copyErrorMsg" />
+        </span>
         <pf-cv-menu [lang]="lang()" />
         <a vdButton size="lg" [href]="profile.telegram" target="_blank" rel="noopener"><pf-brand-icon slot="start" name="telegram" />Telegram</a>
       </div>
@@ -251,7 +253,7 @@
     <img class="logo logo--dark" src="brand/vadem-mark-dark.svg" alt="" width="18" height="17" />
     <img class="logo logo--light" src="brand/vadem-mark-light.svg" alt="" width="18" height="17" />
     {{ t().builtWith }}
-    <span aria-hidden="true">·</span>
+    <span class="foot__dot" aria-hidden="true">·</span>
     <a class="foot__link" [href]="profile.source" target="_blank" rel="noopener"><pf-brand-icon name="github" />{{ t().source }}</a>
   </span>
 </footer>

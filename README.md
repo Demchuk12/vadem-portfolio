@@ -6,7 +6,7 @@ PostgreSQL, SignalR). Built with Angular 22 and my own component library,
 
 **Live:** [vadem-portfolio.vercel.app](https://vadem-portfolio.vercel.app) · [українською](https://vadem-portfolio.vercel.app/uk)
 
-![Social card](public/og.png)
+![Social card](public/og-en.png)
 
 ## What's inside
 
@@ -55,7 +55,7 @@ npm run build   # prerenders / and /uk into dist/portfolio/browser
 ```
 
 CV text lives in `cv/content.mjs`; `npm run cv` prints the PDFs into `public/` and needs Chrome
-(set `CHROME` to its path if it is not found).
+(set `CHROME` to its path if it is not found). `npm run og` renders the share cards the same way.
 
 Content changes go to `src/app/data.ts`; tests check that both languages stay in sync and that
 every screenshot and CV file referenced there exists.

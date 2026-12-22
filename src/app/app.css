@@ -10,7 +10,7 @@
 .top__row { display: flex; align-items: center; gap: var(--vd-space-4); min-block-size: 3.5rem; flex-wrap: wrap; padding-block: var(--vd-space-2); }
 .brand { display: inline-flex; align-items: center; gap: var(--vd-space-2); color: inherit; text-decoration: none; font-weight: 700; }
 .brand__mark { display: grid; place-items: center; }
-.foot__brand { display: inline-flex; align-items: center; gap: var(--vd-space-2); }
+.foot__brand { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--vd-space-1) var(--vd-space-2); }
 .nav { display: flex; gap: var(--vd-space-4); margin-inline-start: auto; }
 .nav a { color: var(--vd-color-text-muted); text-decoration: none; font-size: var(--vd-text-sm); }
 .nav a:hover { color: var(--vd-color-text); }
@@ -23,9 +23,11 @@
 .hero__lead { margin: 0; max-inline-size: 42rem; font-size: var(--vd-text-lg); line-height: 1.6; color: var(--vd-color-text-muted); }
 .hero__tags { display: flex; flex-wrap: wrap; gap: var(--vd-space-2); }
 .hero__cta { display: flex; flex-wrap: wrap; gap: var(--vd-space-3); }
+/* Wide screens have the top nav; without it this is the only way from the first screen to the projects. */
+@media (min-width: 52.01rem) { .hero__projects { display: none; } }
 
 .stats { margin: var(--vd-space-6) 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--vd-space-4); inline-size: 100%; }
-.stats__item { padding: var(--vd-space-5); border: 1px solid var(--vd-color-border); border-radius: var(--vd-radius-surface);
+.stats__item { min-inline-size: 0; padding: var(--vd-space-5); border: 1px solid var(--vd-color-border); border-radius: var(--vd-radius-surface);
   background: var(--vd-color-surface); }
 
 .sec { padding-block: var(--vd-space-12); }
@@ -54,6 +56,20 @@
   display: grid; gap: var(--vd-space-4); justify-items: center; text-align: center; }
 .contact__box p { margin: 0; color: var(--vd-color-text-muted); max-inline-size: 36rem; }
 .contact .hero__cta { justify-content: center; }
+.contact__mail { display: inline-flex; gap: var(--vd-space-2); max-inline-size: 100%; }
+/* Phones: the address stays on one line, next to its copy button. */
+@media (max-width: 30rem) {
+  .contact__box { padding-inline: var(--vd-space-3); }
+  .foot__dot { display: none; }
+  .contact__mail > a { padding-inline: var(--vd-space-3); font-size: var(--vd-text-sm); }
+}
+@media (max-width: 24rem) {
+  .contact__mail > a { padding-inline: var(--vd-space-2); }
+  .contact__mail > a vd-icon { display: none; }
+}
+@media (max-width: 21rem) {
+  .contact__mail > a { font-size: var(--vd-text-xs); }
+}
 
 .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--vd-space-2); padding-block: var(--vd-space-8);
   color: var(--vd-color-text-subtle); font-size: var(--vd-text-sm); border-block-start: 1px solid var(--vd-color-border); }
@@ -165,8 +181,8 @@
 }
 
 .case__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--vd-space-4); justify-items: start; }
-.case__badge { flex-wrap: wrap; }
-.case__badge-part { display: inline-flex; align-items: center; gap: var(--vd-space-1); }
+.case__head { display: grid; gap: var(--vd-space-1); }
+.case__tagline { margin: 0; color: var(--vd-color-text-accent); }
 .case__title { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -0.02em; }
 .case__summary { margin: 0; color: var(--vd-color-text-muted); font-size: var(--vd-text-lg); line-height: 1.55; }
 .case__features { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--vd-space-2); }
@@ -180,7 +196,7 @@
 .hero__facts li { display: inline-flex; align-items: center; gap: var(--vd-space-2); }
 .hero__facts li::before { content: ''; inline-size: 5px; block-size: 5px; border-radius: 50%; background: var(--vd-color-text-accent); opacity: 0.7; }
 
-.foot__link { display: inline-flex; align-items: center; gap: var(--vd-space-1-5); color: var(--vd-color-text-muted); text-decoration: none; }
+.foot__link { white-space: nowrap; display: inline-flex; align-items: center; gap: var(--vd-space-1-5); color: var(--vd-color-text-muted); text-decoration: none; }
 .foot__link:hover { color: var(--vd-color-text); text-decoration: underline; text-underline-offset: 3px; }
 
 /* Phones: a tighter hero keeps the main button on the first screen; stats share one row. */

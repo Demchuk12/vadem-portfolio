@@ -8,7 +8,8 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test --watch=false",
     "lint": "ng lint",
-    "cv": "node cv/build.mjs"
+    "cv": "node cv/build.mjs",
+    "og": "node og/build.mjs"
   },
   "private": true,
   "packageManager": "npm@11.13.0",

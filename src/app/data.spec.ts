@@ -23,7 +23,7 @@ describe('content data', () => {
   it('gives every project three features and https links', () => {
     for (const p of PROJECTS) {
       expect(p.features).toHaveLength(3);
-      expect(p.links.every((l) => l.href.startsWith('https://'))).toBe(true);
+      expect(p.links.flatMap((l) => (typeof l.href === 'string' ? [l.href] : [l.href.uk, l.href.en])).every((h) => h.startsWith('https://'))).toBe(true);
       expect(p.links.filter((l) => l.primary)).toHaveLength(1);
     }
   });
@@ -39,6 +39,10 @@ describe('content data', () => {
         expect(existsSync(publicFile(file.replace('.webp', '-390.webp')))).toBe(true);
       }
     }
+  });
+
+  it('ships a share card for each language', () => {
+    for (const lang of ['en', 'uk']) expect(existsSync(publicFile(`og-${lang}.png`))).toBe(true);
   });
 
   it('ships every CV file', () => {

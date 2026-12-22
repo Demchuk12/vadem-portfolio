@@ -11,6 +11,7 @@ import {
   signal,
 } from '@angular/core';
 import { VdBadge } from '@vadem/ui/badge';
+import { VdButton } from '@vadem/ui/button';
 import { VdCard, VdCardHeader, VdCardTitle } from '@vadem/ui/card';
 import { VdLineChart } from '@vadem/ui/chart';
 import { vdLocaleEn, vdLocaleProvider, vdLocaleUk } from '@vadem/ui/locale';
@@ -25,6 +26,8 @@ const TEXT = {
   uk: {
     title: 'Монітор лінії',
     live: 'Демо',
+    pause: 'Пауза',
+    resume: 'Продовжити',
     temp: 'Температура',
     pressure: 'Тиск',
     chart: 'Відхилення від уставки 72 °C',
@@ -36,6 +39,8 @@ const TEXT = {
   en: {
     title: 'Line monitor',
     live: 'Demo',
+    pause: 'Pause',
+    resume: 'Resume',
     temp: 'Temperature',
     pressure: 'Pressure',
     chart: 'Deviation from 72 °C setpoint',
@@ -60,17 +65,21 @@ function seed(): number[] {
 
 /**
  * Hero showcase: a small "plant monitor" built from @vadem/ui, fed by a simulated stream.
- * Ticks only while visible on screen and while the tab is in the foreground.
+ * Ticks only while visible on screen, while the tab is in the foreground and until paused.
+ * Starts paused when the visitor prefers reduced motion.
  */
 @Component({
   selector: 'pf-live-demo',
-  imports: [VdBadge, VdCard, VdCardHeader, VdCardTitle, VdLineChart, VdStat],
+  imports: [VdBadge, VdButton, VdCard, VdCardHeader, VdCardTitle, VdLineChart, VdStat],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <article vdCard variant="raised" class="demo" aria-describedby="demo-note">
       <header vdCardHeader>
         <h2 vdCardTitle class="demo__title">{{ t().title }}</h2>
-        <span vdBadge variant="success" dot>{{ t().live }}</span>
+        <span class="demo__state">
+          <button vdButton variant="ghost" size="sm" (click)="toggle()">{{ paused() ? t().resume : t().pause }}</button>
+          <span vdBadge [variant]="paused() ? 'neutral' : 'success'" dot>{{ t().live }}</span>
+        </span>
       </header>
       <div class="demo__stats">
         <vd-stat size="sm" [label]="t().temp" [value]="tempText()" [delta]="tempDelta().text"
@@ -86,6 +95,7 @@ function seed(): number[] {
     :host { display: block; }
     .demo { gap: var(--vd-space-4); }
     .demo__title { font-size: var(--vd-text-md); margin: 0; }
+    .demo__state { display: inline-flex; align-items: center; gap: var(--vd-space-2); }
     .demo__stats { margin: 0; display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: var(--vd-space-3); }
     .demo__note { margin: 0; font-size: var(--vd-text-xs); color: var(--vd-color-text-subtle); }
   `,
@@ -97,6 +107,10 @@ export class PfLiveDemo {
   protected readonly t = computed(() => TEXT[this.lang()]);
   private readonly temps = signal<number[]>(seed());
   private readonly pressure = signal(4.2);
+
+  protected readonly paused = signal(false);
+  /** Starts or stops the timer to match the current state; set once the demo runs in a browser. */
+  private sync: () => void = () => undefined;
 
   private readonly num = computed(
     () => new Intl.NumberFormat(this.lang() === 'uk' ? 'uk-UA' : 'en-US', { maximumFractionDigits: 1, minimumFractionDigits: 1 }),
@@ -135,11 +149,12 @@ export class PfLiveDemo {
     afterNextRender(() => {
       let onScreen = false;
       let timer: ReturnType<typeof setInterval> | undefined;
-      const sync = () => {
-        const run = onScreen && this.doc.visibilityState === 'visible';
+      this.paused.set(this.doc.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false);
+      const sync = (this.sync = () => {
+        const run = !this.paused() && onScreen && this.doc.visibilityState === 'visible';
         if (run && !timer) timer = setInterval(() => this.tick(), TICK_MS);
         if (!run && timer) { clearInterval(timer); timer = undefined; }
-      };
+      });
       // Without IntersectionObserver (old browsers, tests) the demo simply stays static.
       if (typeof IntersectionObserver === 'undefined') return;
       const io = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; sync(); });
@@ -151,6 +166,11 @@ export class PfLiveDemo {
         if (timer) clearInterval(timer);
       });
     });
+  }
+
+  protected toggle(): void {
+    this.paused.update((v) => !v);
+    this.sync();
   }
 
   private tick(): void {
