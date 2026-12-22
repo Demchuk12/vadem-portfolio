@@ -1,0 +1,22 @@
+<dl class="groups">
+  @for (g of groups; track g.id) {
+    <div class="group" pfReveal>
+      <dt class="group__label">
+        {{ g.label[lang()] }}
+        <span class="group__hint">{{ g.hint[lang()] }}</span>
+      </dt>
+      <dd class="group__items">
+        <ul class="techs" role="list">
+          @for (it of g.items; track it.name) {
+            <li class="tech" [class.tech--core]="it.core">
+              @if (it.core) {
+                <pf-tech-icon [name]="it.name" />
+              }
+              {{ it.name }}
+            </li>
+          }
+        </ul>
+      </dd>
+    </div>
+  }
+</dl>

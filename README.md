@@ -15,7 +15,7 @@ PostgreSQL, SignalR). Built with Angular 22 and my own component library,
   language and theme before first paint, so there is no flash and no layout shift.
 - **Live hero demo.** A small plant-monitor panel built from `@vadem/ui` charts and stats, fed by a
   simulated stream through signals. It pauses when off screen or in a background tab.
-- **Tech dashboard** with brand logos from [Simple Icons](https://simpleicons.org) (CC0),
+- **Tech stack** as short text rows; the headline technologies carry logos from [Simple Icons](https://simpleicons.org) (CC0),
   tree-shaken to the icons in use.
 - **Project case studies** with browser and phone mockups, WebP screenshots with `srcset`.
 - **Certifications strip**: scroll-snap, arrow buttons, keyboard and swipe; nothing auto-plays.
@@ -35,8 +35,8 @@ Angular 22 (standalone, signals, OnPush, zoneless), `@angular/ssr` static preren
 src/app/
 ├── app.*              page shell: hero, experience, projects, education, contact
 ├── data.ts            all content (EN + UK): profile, jobs, projects, copy
-├── stack.ts           tech dashboard data (logos, icons, monograms)
-├── tech-dashboard.*   bento grid of technologies
+├── stack.ts           tech stack data (logos, icons, images)
+├── tech-stack.*       the stack as text rows by area
 ├── live-demo.ts       hero "line monitor" (simulated data)
 ├── certs.*            certifications strip
 ├── cv-menu.ts         one trigger, three CVs: Frontend, Full Stack, AI Native Fullstack

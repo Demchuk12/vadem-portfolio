@@ -17,7 +17,7 @@ import { vdLocaleEn, vdLocaleProvider, vdLocaleUk } from '@vadem/ui/locale';
 import { VdStat } from '@vadem/ui/stat';
 import type { Lang } from './data';
 
-const POINTS = 24;
+const POINTS = 26;
 const SETPOINT = 72;
 const TICK_MS = 1600;
 
@@ -28,6 +28,8 @@ const TEXT = {
     temp: 'Температура',
     pressure: 'Тиск',
     chart: 'Відхилення від уставки 72 °C',
+    sec: 'с',
+    now: 'зараз',
     chartDesc: 'Останні 40 секунд',
     note: 'Симульовані дані. Компоненти @vadem/ui, оновлення через Angular signals.',
   },
@@ -37,6 +39,8 @@ const TEXT = {
     temp: 'Temperature',
     pressure: 'Pressure',
     chart: 'Deviation from 72 °C setpoint',
+    sec: 's',
+    now: 'now',
     chartDesc: 'Last 40 seconds',
     note: 'Simulated data. @vadem/ui components, updated with Angular signals.',
   },
@@ -66,11 +70,11 @@ function seed(): number[] {
     <article vdCard variant="raised" class="demo" aria-describedby="demo-note">
       <header vdCardHeader>
         <h2 vdCardTitle class="demo__title">{{ t().title }}</h2>
-        <span vdBadge variant="success" dot class="demo__live">{{ t().live }}</span>
+        <span vdBadge variant="success" dot>{{ t().live }}</span>
       </header>
       <div class="demo__stats">
         <vd-stat size="sm" [label]="t().temp" [value]="tempText()" [delta]="tempDelta().text"
-                 [trend]="tempDelta().trend" />
+                 [trend]="tempDelta().trend" [sentiment]="tempDelta().sentiment" />
         <vd-stat size="sm" [label]="t().pressure" [value]="pressureText()" />
       </div>
       <vd-line-chart [title]="t().chart" [description]="t().chartDesc" [height]="150"
@@ -80,16 +84,10 @@ function seed(): number[] {
   `,
   styles: `
     :host { display: block; }
-    .demo { gap: var(--vd-space-4); position: relative; overflow: hidden; }
-    .demo::before { content: ''; position: absolute; inset: -40% -20% auto auto; inline-size: 18rem; block-size: 18rem;
-      background: radial-gradient(closest-side, color-mix(in oklch, var(--vd-color-action) 22%, transparent), transparent);
-      pointer-events: none; }
+    .demo { gap: var(--vd-space-4); }
     .demo__title { font-size: var(--vd-text-md); margin: 0; }
-    .demo__stats { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--vd-space-3); }
+    .demo__stats { margin: 0; display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: var(--vd-space-3); }
     .demo__note { margin: 0; font-size: var(--vd-text-xs); color: var(--vd-color-text-subtle); }
-    .demo__live { animation: pf-pulse 2s var(--vd-ease-in-out) infinite; }
-    @keyframes pf-pulse { 50% { opacity: 0.55; } }
-    @media (prefers-reduced-motion: reduce) { .demo__live { animation: none; } }
   `,
 })
 export class PfLiveDemo {
@@ -99,9 +97,6 @@ export class PfLiveDemo {
   protected readonly t = computed(() => TEXT[this.lang()]);
   private readonly temps = signal<number[]>(seed());
   private readonly pressure = signal(4.2);
-  private readonly stamps = signal<number[]>(
-    Array.from({ length: POINTS }, (_, i) => Date.now() - (POINTS - 1 - i) * TICK_MS),
-  );
 
   private readonly num = computed(
     () => new Intl.NumberFormat(this.lang() === 'uk' ? 'uk-UA' : 'en-US', { maximumFractionDigits: 1, minimumFractionDigits: 1 }),
@@ -112,16 +107,27 @@ export class PfLiveDemo {
   protected readonly pressureText = computed(() => `${this.num().format(this.pressure())} bar`);
   protected readonly tempDelta = computed(() => {
     const v = this.temps();
-    const d = Math.round(((v.at(-1) ?? 0) - (v.at(-2) ?? 0)) * 10) / 10;
-    return { text: `${d >= 0 ? '+' : '−'}${this.num().format(Math.abs(d))}`, trend: d > 0 ? 'up' : d < 0 ? 'down' : 'flat' } as const;
+    const now = v.at(-1) ?? SETPOINT;
+    const before = v.at(-2) ?? SETPOINT;
+    const d = Math.round((now - before) * 10) / 10;
+    // Drift is good or bad by its distance to the setpoint, not by its direction.
+    const closer = Math.sign(Math.round((Math.abs(before - SETPOINT) - Math.abs(now - SETPOINT)) * 10));
+    return {
+      text: `${d >= 0 ? '+' : '−'}${this.num().format(Math.abs(d))}`,
+      trend: d > 0 ? 'up' : d < 0 ? 'down' : 'flat',
+      sentiment: closer > 0 ? 'positive' : closer < 0 ? 'negative' : 'neutral',
+    } as const;
   });
   protected readonly series = computed(() => [
     { name: this.t().temp, values: this.temps().map((v) => Math.round((v - SETPOINT) * 10) / 10) },
   ]);
-  protected readonly labels = computed(() => {
-    const f = new Intl.DateTimeFormat(this.lang() === 'uk' ? 'uk-UA' : 'en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-    return this.stamps().map((s) => f.format(s));
-  });
+  /** Seconds before the newest reading. Short, so the edge labels stay inside the card. */
+  protected readonly labels = computed(() =>
+    Array.from({ length: POINTS }, (_, i) => {
+      const ago = Math.round(((POINTS - 1 - i) * TICK_MS) / 1000);
+      return ago ? `−${ago} ${this.t().sec}` : this.t().now;
+    }),
+  );
 
   constructor() {
     const host = inject(ElementRef<HTMLElement>).nativeElement as HTMLElement;
@@ -150,7 +156,6 @@ export class PfLiveDemo {
   private tick(): void {
     this.temps.update((v) => [...v.slice(1), step(v.at(-1) ?? 72, 66, 80, 0.9)]);
     this.pressure.update((p) => step(p, 3.8, 4.6, 0.05));
-    this.stamps.update((s) => [...s.slice(1), Date.now()]);
   }
 }
 

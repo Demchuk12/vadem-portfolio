@@ -7,6 +7,7 @@ const TECH_BY_NAME = new Map<string, Omit<Tech, 'name'>>([
   ...TECH_GROUPS.flatMap(({ items }) => items.map((tech) => [tech.name, tech] as const)),
   ['Bootstrap', { logo: siBootstrap }],
   ['npm', { logo: siNpm }],
+  ['LLM', { image: '/tech/llm.svg' }],
   ['AI', { image: '/tech/llm.svg' }],
   ['Edge Functions', { icon: 'rocket' }],
   ['Realtime', { icon: 'activity' }],

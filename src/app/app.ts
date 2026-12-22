@@ -34,8 +34,8 @@ import { PfCvMenu } from './cv-menu';
 import { PfLiveDemoEn, PfLiveDemoUk } from './live-demo';
 import { PfReveal } from './reveal';
 import { PfTechIcon } from './tech-icon';
-import { PfTechDashboard } from './tech-dashboard';
-import { COPY, JOBS, KOPIYCHYNA, type Lang, PROFILE, PROJECTS, SITE } from './data';
+import { PfTechStack } from './tech-stack';
+import { COPY, JOBS, type Lang, PROFILE, PROJECTS, SITE } from './data';
 
 type Theme = 'auto' | 'light' | 'dark';
 
@@ -67,8 +67,8 @@ function write(key: string, value: string): void {
     PfLiveDemoEn,
     PfLiveDemoUk,
     PfReveal,
-    PfTechDashboard,
     PfTechIcon,
+    PfTechStack,
     VdBadge,
     VdButton,
     VdCopyButton,
@@ -97,7 +97,6 @@ export class App {
   protected readonly profile = PROFILE;
   protected readonly brandOf = brandOf;
   protected readonly projects = PROJECTS;
-  protected readonly kopiychyna = KOPIYCHYNA;
   protected readonly year = new Date().getFullYear();
 
   /**
@@ -115,8 +114,8 @@ export class App {
   protected readonly visibleJobsCount = 3;
   protected readonly sections = [
     { id: 'experience', icon: 'activity' },
-    { id: 'stack', icon: 'layout-dashboard' },
     { id: 'projects', icon: 'folder' },
+    { id: 'stack', icon: 'layout-dashboard' },
     { id: 'contact', icon: 'mail' },
   ] as const;
 

@@ -79,9 +79,9 @@
       <h2 id="exp-h">{{ t().expTitle }}</h2>
       <p>{{ t().expLead }}</p>
     </header>
-    <ol vdTimeline [label]="t().expLabel">
+    <ol vdTimeline class="jobs" [label]="t().expLabel">
       @for (j of shownJobs(); track j.company) {
-        <li vdTimelineItem pfReveal [status]="j.current ? 'success' : 'neutral'" [statusLabel]="j.current ? t().now + ' · ' + j.productText : j.productText">
+        <li vdTimelineItem pfReveal [class.job--current]="j.current" [statusLabel]="j.current ? t().now + ' · ' + j.productText : j.productText">
           <time vdTimelineTime [attr.datetime]="j.datetime">{{ j.periodText }}</time>
           <h3 vdTimelineTitle>{{ j.roleText }} · <span class="co">{{ j.company }}</span></h3>
           <ul class="points">
@@ -91,7 +91,7 @@
           </ul>
           <ul class="chips chips--tight">
             @for (s of j.stack; track s) {
-              <li vdBadge variant="accent"><pf-tech-icon [name]="s" />{{ s }}</li>
+              <li vdBadge><pf-tech-icon [name]="s" />{{ s }}</li>
             }
           </ul>
         </li>
@@ -105,14 +105,6 @@
         </button>
       </div>
     }
-  </section>
-
-  <section class="sec wrap" id="stack" aria-labelledby="stack-h">
-    <header class="sec__head" pfReveal>
-      <h2 id="stack-h">{{ t().stackTitle }}</h2>
-      <p>{{ t().stackLead }}</p>
-    </header>
-    <pf-tech-dashboard [lang]="lang()" />
   </section>
 
   <ng-template #projectPreview let-url="url" let-image="image" let-mobile="mobile" let-name="name">
@@ -144,7 +136,7 @@
         <article class="case" [class.case--flip]="i % 2 === 1" [attr.aria-labelledby]="'case-' + p.id">
           <ng-container
             [ngTemplateOutlet]="projectPreview"
-            [ngTemplateOutletContext]="{ url: p.links[0].href, image: p.image, mobile: p.mobile, name: p.name }"
+            [ngTemplateOutletContext]="{ url: p.links[0].href, image: tx(p.image), mobile: p.mobile && tx(p.mobile), name: tx(p.name) }"
           />
           <div class="case__body" pfReveal="80">
             <span vdBadge variant="info" class="case__badge">
@@ -153,7 +145,7 @@
                 <span class="case__badge-part"><pf-tech-icon [name]="part" />{{ part }}</span>
               }
             </span>
-            <h3 class="case__title" [id]="'case-' + p.id">{{ p.name }}</h3>
+            <h3 class="case__title" [id]="'case-' + p.id">{{ tx(p.name) }}</h3>
             <p class="case__summary">{{ tx(p.summary) }}</p>
             <ul class="case__features">
               @for (f of p.features; track $index) {
@@ -184,37 +176,12 @@
     </div>
   </section>
 
-  <section class="sec wrap" id="kopiychyna" aria-labelledby="kopiychyna-h">
-    <div class="case">
-      <ng-container
-        [ngTemplateOutlet]="projectPreview"
-        [ngTemplateOutletContext]="{ url: kopiychyna.url, image: kopiychyna.image, mobile: kopiychyna.mobile, name: tx(kopiychyna.name) }"
-      />
-      <div class="case__body" pfReveal="80">
-        <h2 class="case__title" id="kopiychyna-h">{{ tx(kopiychyna.name) }}</h2>
-        <p class="case__summary">{{ tx(kopiychyna.summary) }}</p>
-        <ul class="case__features">
-          @for (feature of kopiychyna.features; track $index) {
-            <li><vd-icon name="check" />{{ tx(feature) }}</li>
-          }
-        </ul>
-        <ul class="chips chips--tight">
-          @for (technology of kopiychyna.stack; track technology) {
-            <li vdBadge><pf-tech-icon [name]="technology" />{{ technology }}</li>
-          }
-        </ul>
-        <div class="case__links">
-          <a vdButton variant="primary" [href]="kopiychyna.url" target="_blank" rel="noopener">
-            {{ t().openKopiychyna }}
-            <vd-icon slot="end" name="external-link" />
-          </a>
-          <a vdButton variant="secondary" [href]="kopiychyna.source" target="_blank" rel="noopener">
-            <pf-brand-icon slot="start" name="github" />
-            GitHub
-          </a>
-        </div>
-      </div>
-    </div>
+  <section class="sec wrap" id="stack" aria-labelledby="stack-h">
+    <header class="sec__head" pfReveal>
+      <h2 id="stack-h">{{ t().stackTitle }}</h2>
+      <p>{{ t().stackLead }}</p>
+    </header>
+    <pf-tech-stack [lang]="lang()" />
   </section>
 
   <section class="sec wrap" aria-labelledby="certs-h">
@@ -259,8 +226,10 @@
                         [copyingLabel]="t().copying" [errorLabel]="t().copyError" [errorMessage]="t().copyErrorMsg" />
         <pf-cv-menu [lang]="lang()" />
         <a vdButton size="lg" [href]="profile.telegram" target="_blank" rel="noopener"><pf-brand-icon slot="start" name="telegram" />Telegram</a>
-        <a vdButton size="lg" [href]="profile.linkedin" target="_blank" rel="noopener"><pf-brand-icon slot="start" name="linkedin" />LinkedIn</a>
-        <a vdButton size="lg" [href]="profile.github" target="_blank" rel="noopener"><pf-brand-icon slot="start" name="github" />GitHub</a>
+      </div>
+      <div class="hero__social">
+        <a vdButton variant="ghost" [href]="profile.linkedin" target="_blank" rel="noopener"><pf-brand-icon slot="start" name="linkedin" />LinkedIn</a>
+        <a vdButton variant="ghost" [href]="profile.github" target="_blank" rel="noopener"><pf-brand-icon slot="start" name="github" />GitHub</a>
       </div>
     </div>
   </section>

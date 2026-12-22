@@ -16,11 +16,11 @@ export interface Job {
 
 export interface Project {
   id: string;
-  name: string;
-  /** Screenshot of the live app in public/projects: `<id>.webp` (1280×800) and `<id>-640.webp`. */
-  image: string;
-  /** Optional phone screenshot: `<id>-mobile.webp` (780×1328) and `<id>-mobile-390.webp`. */
-  mobile?: string;
+  name: L10n;
+  /** Screenshots in public/projects, one per language: `<id>[-en].webp` (1280×800) and `<id>[-en]-640.webp`. */
+  image: L10n;
+  /** Optional phone screenshot: `<id>[-en]-mobile.webp` (780×1328) and `<id>[-en]-mobile-390.webp`. */
+  mobile?: L10n;
   badge: L10n;
   tagline: L10n;
   /** One or two sentences: what it is and who it is for. */
@@ -173,14 +173,14 @@ export const JOBS: Job[] = [
 export const PROJECTS: Project[] = [
   {
     id: 'vadem-ui',
-    image: 'projects/vadem-ui.webp',
-    mobile: 'projects/vadem-ui-mobile.webp',
-    name: 'Vadem UI',
+    image: { uk: 'projects/vadem-ui.webp', en: 'projects/vadem-ui-en.webp' },
+    mobile: { uk: 'projects/vadem-ui-mobile.webp', en: 'projects/vadem-ui-en-mobile.webp' },
+    name: { uk: 'Vadem UI', en: 'Vadem UI' },
     badge: { uk: 'Бібліотека · npm', en: 'Library · npm' },
     tagline: { uk: 'Власна Angular UI-бібліотека', en: 'My own Angular UI library' },
     summary: {
-      uk: 'Моя Angular UI-бібліотека, опублікована в npm як @vadem/ui. На ній зроблено цей сайт і Vadem Quiz.',
-      en: 'My Angular UI library, published on npm as @vadem/ui. This site and Vadem Quiz are built with it.',
+      uk: 'Моя Angular UI-бібліотека, опублікована в npm як @vadem/ui. На ній зроблено цей сайт, Vadem Quiz і Копійчину.',
+      en: 'My Angular UI library, published on npm as @vadem/ui. This site, Vadem Quiz and Kopiychyna are built with it.',
     },
     features: [
       { uk: '70+ компонентів на signals і OnPush', en: '70+ components built on signals and OnPush' },
@@ -196,9 +196,9 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'vadem-quiz',
-    image: 'projects/vadem-quiz.webp',
-    mobile: 'projects/vadem-quiz-mobile.webp',
-    name: 'Vadem Quiz',
+    image: { uk: 'projects/vadem-quiz.webp', en: 'projects/vadem-quiz-en.webp' },
+    mobile: { uk: 'projects/vadem-quiz-mobile.webp', en: 'projects/vadem-quiz-en-mobile.webp' },
+    name: { uk: 'Vadem Quiz', en: 'Vadem Quiz' },
     badge: { uk: 'AI · Realtime · PWA', en: 'AI · Realtime · PWA' },
     tagline: { uk: 'Живий квіз для друзів з AI-генерацією', en: 'Live quiz board game with AI generation' },
     summary: {
@@ -218,9 +218,9 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'tourist-report',
-    image: 'projects/tourist-report.webp',
-    mobile: 'projects/tourist-report-mobile.webp',
-    name: 'Tourist Report',
+    image: { uk: 'projects/tourist-report.webp', en: 'projects/tourist-report-en.webp' },
+    mobile: { uk: 'projects/tourist-report-mobile.webp', en: 'projects/tourist-report-en-mobile.webp' },
+    name: { uk: 'Tourist Report', en: 'Tourist Report' },
     badge: { uk: 'SvelteKit · PWA', en: 'SvelteKit · PWA' },
     tagline: { uk: 'Звітність для керівників туристичних груп', en: 'Reporting for tour group leaders' },
     summary: {
@@ -238,34 +238,32 @@ export const PROJECTS: Project[] = [
       { label: { uk: 'GitHub', en: 'GitHub' }, href: 'https://github.com/Demchuk12/tourist-report' },
     ],
   },
-];
-
-export const KOPIYCHYNA = {
-  name: { uk: 'Копійчина', en: 'Kopiychyna' },
-  image: 'projects/kopiychyna.webp',
-  mobile: 'projects/kopiychyna-mobile.webp',
-  summary: {
-    uk: 'Сімейний бюджет на двох за методом конвертів. Розподіляйте дохід між витратами й заощадженнями та стежте за спільним бюджетом.',
-    en: 'An envelope budgeting app for two. Allocate income to spending and savings, and keep track of a shared household budget.',
+  {
+    id: 'kopiychyna',
+    image: { uk: 'projects/kopiychyna.webp', en: 'projects/kopiychyna-en.webp' },
+    mobile: { uk: 'projects/kopiychyna-mobile.webp', en: 'projects/kopiychyna-en-mobile.webp' },
+    name: { uk: 'Копійчина', en: 'Kopiychyna' },
+    badge: { uk: 'Realtime · PWA', en: 'Realtime · PWA' },
+    tagline: { uk: 'Сімейний бюджет за методом конвертів', en: 'Envelope budgeting for a household' },
+    summary: {
+      uk: 'Сімейний бюджет на двох за методом конвертів. Розподіляйте дохід між витратами й заощадженнями та стежте за спільним бюджетом.',
+      en: 'An envelope budgeting app for two. Allocate income to spending and savings, and keep track of a shared household budget.',
+    },
+    features: [
+      { uk: 'Витрати одразу оновлюють залишок у відповідному конверті', en: 'Expenses update the balance of the corresponding envelope' },
+      { uk: 'Зміни синхронізуються в реальному часі для обох учасників', en: 'Changes sync in real time for both people' },
+      {
+        uk: 'Поради щодо бюджету й застосунок, який можна встановити на телефон або комп’ютер',
+        en: 'Budget insights and an app you can install on a phone or computer',
+      },
+    ],
+    stack: ['Angular 22', '@vadem/ui', 'Supabase', 'PostgreSQL', 'Playwright', 'PWA'],
+    links: [
+      { label: { uk: 'Відкрити', en: 'Open app' }, href: 'https://kopiychyna.vercel.app', primary: true },
+      { label: { uk: 'GitHub', en: 'GitHub' }, href: 'https://github.com/Demchuk12/kopiychyna' },
+    ],
   },
-  features: [
-    {
-      uk: 'Витрати одразу оновлюють залишок у відповідному конверті',
-      en: 'Expenses update the balance of the corresponding envelope',
-    },
-    {
-      uk: 'Зміни синхронізуються в реальному часі для обох учасників',
-      en: 'Changes sync in real time for both people',
-    },
-    {
-      uk: 'Поради щодо бюджету й застосунок, який можна встановити на телефон або комп’ютер',
-      en: 'Budget insights and an app you can install on a phone or computer',
-    },
-  ],
-  stack: ['Angular 22', '@vadem/ui', 'Supabase', 'PostgreSQL', 'Playwright', 'PWA'],
-  url: 'https://kopiychyna.vercel.app',
-  source: 'https://github.com/Demchuk12/kopiychyna',
-} as const;
+];
 
 export const COPY = {
   uk: {
@@ -275,8 +273,8 @@ export const COPY = {
     nav: { about: 'Про мене', stack: 'Стек', experience: 'Досвід', projects: 'Проєкти', contact: 'Контакти' },
     hero: {
       eyebrow: 'Відкритий до пропозицій',
-      facts: ['Україна · Remote · UTC+2', 'English: Intermediate+', 'Магістр, кібербезпека'],
-      lead: 'Понад 5 років будую складні вебзастосунки: від CRM і банкінгу до моніторингу заводу в реальному часі. Сильна база в Angular і TypeScript, а останнім часом ще й .NET, PostgreSQL та SignalR.',
+      facts: ['Україна', 'Remote', 'UTC+2', 'English: Intermediate+', 'Магістр, кібербезпека'],
+      lead: 'Будую складні вебзастосунки: від CRM і банкінгу до моніторингу заводу в реальному часі. Сильна база в Angular і TypeScript, а останнім часом ще й .NET, PostgreSQL та SignalR.',
       cta: 'Написати мені',
       cv: 'Мої проєкти',
     },
@@ -293,7 +291,6 @@ export const COPY = {
     now: 'Зараз',
     showMore: (n: number) => `Показати ще ${n} ${n === 1 ? 'позицію' : n < 5 ? 'позиції' : 'позицій'}`,
     showLess: 'Згорнути',
-    openKopiychyna: 'Відкрити Копійчину',
     projTitle: 'Пет-проєкти',
     projLead: 'Те, що я будую для себе й друзів.',
     shotAlt: (name: string) => `Скріншот ${name}`,
@@ -326,8 +323,8 @@ export const COPY = {
     nav: { about: 'About', stack: 'Stack', experience: 'Experience', projects: 'Projects', contact: 'Contact' },
     hero: {
       eyebrow: 'Open to work',
-      facts: ['Ukraine · Remote · UTC+2', 'English: Intermediate+', "Master's, Cyber Security"],
-      lead: 'For 5+ years I have been building complex web applications, from CRM and banking to real-time factory monitoring. A strong Angular and TypeScript foundation, recently extended with .NET, PostgreSQL and SignalR.',
+      facts: ['Ukraine', 'Remote', 'UTC+2', 'English: Intermediate+', "Master's, Cyber Security"],
+      lead: 'I build complex web applications, from CRM and banking to real-time factory monitoring. A strong Angular and TypeScript foundation, recently extended with .NET, PostgreSQL and SignalR.',
       cta: 'Get in touch',
       cv: 'See my projects',
     },
@@ -344,7 +341,6 @@ export const COPY = {
     now: 'Current',
     showMore: (n: number) => `Show ${n} more ${n === 1 ? 'role' : 'roles'}`,
     showLess: 'Show less',
-    openKopiychyna: 'Open Kopiychyna',
     projTitle: 'Side projects',
     projLead: 'Things I build for myself and friends.',
     shotAlt: (name: string) => `${name} screenshot`,

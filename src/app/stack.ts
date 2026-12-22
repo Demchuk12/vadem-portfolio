@@ -8,7 +8,7 @@ import {
 } from 'simple-icons';
 import type { L10n } from './data';
 
-/** One tile: a Simple Icons mark, a local image, or a Vadem icon. */
+/** One technology: a Simple Icons mark, a local image, or a Vadem icon. */
 export interface Tech {
   name: string;
   logo?: SimpleIcon;
@@ -22,7 +22,6 @@ export interface TechGroup {
   id: string;
   label: L10n;
   hint: L10n;
-  icon: VdIconName;
   items: Tech[];
 }
 
@@ -31,7 +30,6 @@ export const TECH_GROUPS: TechGroup[] = [
     id: 'frontend',
     label: { uk: 'Frontend', en: 'Frontend' },
     hint: { uk: 'Angular 12–22 у продакшені з 2020 року', en: 'Angular 12–22 in production since 2020' },
-    icon: 'monitor',
     items: [
       { name: 'Angular', logo: siAngular, core: true },
       { name: 'TypeScript', logo: siTypescript, core: true },
@@ -56,7 +54,6 @@ export const TECH_GROUPS: TechGroup[] = [
     id: 'backend',
     label: { uk: 'Backend і дані', en: 'Backend & data' },
     hint: { uk: 'Real-time потоки і часові ряди', en: 'Real-time streams and time series' },
-    icon: 'activity',
     items: [
       { name: '.NET 10', logo: siDotnet, core: true },
       { name: 'C#', image: '/tech/csharp.svg' },
@@ -79,13 +76,11 @@ export const TECH_GROUPS: TechGroup[] = [
     id: 'arch',
     label: { uk: 'Архітектура', en: 'Architecture' },
     hint: { uk: 'Як я будую системи', en: 'How I build systems' },
-    icon: 'layout-dashboard',
     items: [
       { name: 'Real-time pipelines', icon: 'activity' },
       { name: 'IoT / PLC data', icon: 'monitor' },
       { name: 'Component systems', icon: 'layout-dashboard' },
       { name: 'State management', icon: 'git-branch' },
-      { name: 'Performance', icon: 'rocket' },
       { name: 'Design systems', icon: 'star' },
     ],
   },
@@ -93,7 +88,6 @@ export const TECH_GROUPS: TechGroup[] = [
     id: 'tools',
     label: { uk: 'Інструменти й тести', en: 'Tools & testing' },
     hint: { uk: 'Доставка й якість', en: 'Delivery and quality' },
-    icon: 'settings',
     items: [
       { name: 'Git', logo: siGit },
       { name: 'Docker', logo: siDocker },
@@ -111,16 +105,11 @@ export const TECH_GROUPS: TechGroup[] = [
     id: 'ai',
     label: { uk: 'AI у розробці', en: 'AI-assisted' },
     hint: { uk: 'У щоденній роботі та в продуктах', en: 'In daily work and in products' },
-    icon: 'star',
     items: [
       { name: 'Claude', logo: siClaude },
       { name: 'Codex', image: '/tech/codex.svg' },
       { name: 'Gemini API', logo: siGooglegemini },
       { name: 'Google AI Studio', image: '/tech/google-ai-studio.svg' },
-      { name: 'LLM', image: '/tech/llm.svg' },
-      { name: 'Refactoring', icon: 'pencil' },
-      { name: 'Debugging', icon: 'search' },
-      { name: 'Automation', icon: 'settings' },
     ],
   },
 ];
