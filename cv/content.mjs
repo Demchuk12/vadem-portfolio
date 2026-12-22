@@ -21,12 +21,13 @@ const JOBS = {
     role: 'Full Stack Engineer (Contract)',
     company: 'Molochnyi Ostriv',
     period: 'Jul 2026 – Present',
-    product: 'Factory process automation and real-time plant monitoring',
+    product: 'Factory automation and monitoring; HR and CRM platform',
     points: [
-      'Designed and built a factory process automation system and a real-time plant monitoring platform driven by PLC sensor data, end to end.',
-      'Developed the backend on .NET 10 with PostgreSQL for operational data, TimescaleDB for time-series sensor data, and Redis for caching.',
-      'Implemented real-time delivery of sensor readings and live production data to the UI using SignalR.',
-      'Built the monitoring frontend in Angular 22 with live dashboards and data-intensive views.',
+      'Lead two products end to end: a factory automation and real-time monitoring platform driven by PLC sensor data, and an internal HR and CRM platform.',
+      'Developed the factory backend on .NET 10 with PostgreSQL, TimescaleDB for time-series sensor data, and Redis, and streamed live data to an Angular 22 frontend over SignalR.',
+      'Reduced database load from live monitoring by replacing per-sensor polling with batched requests served from memory.',
+      'Develop the HR and CRM platform with Angular 22 (SSR) and a Django API with Celery: no-code automation rules, webhooks, sandboxed custom functions, audit log, and document co-editing with version history.',
+      'Orchestrate AI agents (Claude, Codex, Gemini): each subagent gets its own part of the work, and changes are reviewed and tested before release.',
     ],
   },
   binotel: {
@@ -125,22 +126,23 @@ export const CVS = [
     role: 'Frontend Engineer',
     tagline: 'Angular, TypeScript, RxJS, NgRx, Signals',
     summary:
-      'Frontend Engineer with 5+ years of commercial experience building complex web applications across CRM, banking, ticketing, sports, and industrial monitoring. Deep expertise in Angular and TypeScript, with a focus on frontend architecture, reusable component systems, state management, complex reactive forms, and real-time, data-intensive UI. Author of an Angular component library published on npm. Comfortable across the stack with .NET and Node.js backends.',
+      'Frontend Engineer with 5+ years of commercial experience building complex web applications across CRM, banking, ticketing, sports, and industrial monitoring. Deep expertise in Angular and TypeScript, with a focus on frontend architecture, reusable component systems, state management, complex reactive forms, and real-time, data-intensive UI. Author of an Angular component library published on npm. Comfortable across the stack with .NET, Django, and Node.js backends.',
     skills: [
-      ['Frontend', 'Angular 12–22, TypeScript, JavaScript (ES6+), RxJS, Signals, NgRx, NGXS, Reactive Forms, Vue.js, Svelte, React'],
+      ['Frontend', 'Angular 12–22, TypeScript, JavaScript (ES6+), RxJS, Signals, NgRx (Store, SignalStore), NGXS, Reactive Forms, Vue.js, Svelte, React'],
       ['UI and styling', 'HTML5, CSS3, SCSS, Angular Material, PrimeNG, Tailwind CSS, Bootstrap, Highcharts, Ionic, Rive, Lottie'],
       ['Architecture', 'Component libraries, design systems, state management, lazy loading, performance, accessibility, real-time UI (SignalR)'],
-      ['Testing', 'Jasmine, Karma, Cypress, Playwright, Vitest'],
+      ['Testing', 'Vitest, Angular Testing Library, Playwright, Cypress, Jasmine, Karma'],
       ['Tools and delivery', 'Git, GitFlow, CI/CD, Jenkins, GitHub Actions, Docker, Postman, Swagger, Sentry'],
-      ['Backend (working knowledge)', '.NET 10, Node.js, Express, PostgreSQL, Redis, TimescaleDB, Supabase'],
-      ['AI-assisted engineering', 'Claude, Codex: refactoring, debugging, workflow automation'],
+      ['Backend (working knowledge)', '.NET 10, Django, Node.js, Express, PostgreSQL, Redis, TimescaleDB, Supabase'],
+      ['AI-assisted engineering', 'Claude, Codex, Gemini: agent orchestration, code review, refactoring, debugging'],
     ],
     jobs: history({
       ostriv: [
-        'Built the Angular 22 frontend of a plant monitoring platform: live dashboards and data-intensive views fed by PLC sensor data.',
-        'Implemented real-time UI updates from SignalR streams of sensor and live production data.',
-        'Developed the supporting backend on .NET 10 with PostgreSQL, TimescaleDB (time-series sensor data), and Redis.',
-        'Own the system end to end, from data ingestion to the user interface.',
+        'Lead two Angular 22 products: a factory automation and real-time monitoring platform driven by PLC sensor data, and an internal HR and CRM platform with SSR.',
+        'Built live dashboards, process editors, and data-intensive views on Signals and NgRx SignalStore, with real-time updates over SignalR.',
+        'Built a shared component library on Angular Aria and CDK with light and dark themes, used by both products.',
+        'Covered key flows with Vitest, Angular Testing Library, and Playwright, and enforced module boundaries with ESLint.',
+        'Develop the supporting .NET 10 and Django backends, and orchestrate AI agents that each handle their own part of the work.',
       ],
       polytech: [
         ...JOBS.polytech.points.slice(0, 2),
@@ -164,17 +166,17 @@ export const CVS = [
   {
     file: 'Vasyl_Demchuk_Full_Stack_Engineer_CV',
     role: 'Full Stack Engineer',
-    tagline: '.NET, Angular, TypeScript, PostgreSQL, SignalR',
+    tagline: '.NET, Django, Angular, TypeScript, PostgreSQL',
     summary:
-      'Full Stack Engineer with 5+ years of commercial web development experience and a strong Angular and TypeScript foundation. Designed and built a factory process automation and real-time monitoring system on .NET 10 and Angular 22, using PostgreSQL, TimescaleDB, Redis, and SignalR to process and stream PLC sensor data. Previous experience in banking, CRM, and ticketing products, including Node.js/Express backend work, REST API integration, and CI/CD delivery.',
+      'Full Stack Engineer with 5+ years of commercial web development experience and a strong Angular and TypeScript foundation. Currently leads two products: a factory automation and real-time monitoring platform on .NET 10 and Angular 22 that processes and streams PLC sensor data, and an HR and CRM platform on Django and Angular 22. Previous experience in banking, CRM, and ticketing products, including Node.js/Express backend work, REST API integration, and CI/CD delivery.',
     skills: [
-      ['Backend', '.NET 10, C#, REST APIs, SignalR (real-time streaming), Node.js, Express, Supabase Edge Functions'],
+      ['Backend', '.NET 10, C#, Entity Framework Core, Python, Django, Celery, REST APIs, webhooks, SignalR (real-time streaming), Node.js, Express, Supabase Edge Functions'],
       ['Databases', 'PostgreSQL, TimescaleDB (time series), Redis'],
       ['Frontend', 'Angular 12–22, TypeScript, JavaScript (ES6+), RxJS, Signals, NgRx, NGXS, Vue.js, Svelte, React, HTML5, CSS3, SCSS, Tailwind CSS, Angular Material, Highcharts'],
       ['Architecture', 'Real-time data pipelines, industrial/IoT data (PLC sensors), reusable component systems, state management, performance optimization'],
       ['DevOps and tools', 'Docker, Jenkins, GitHub Actions, CI/CD, Git, GitFlow, Postman, Swagger, Sentry'],
-      ['Testing', 'Jasmine, Karma, Cypress, Playwright, Vitest, pgTAP'],
-      ['AI-assisted engineering', 'Claude, Codex: refactoring, debugging, workflow automation'],
+      ['Testing', 'Vitest, Playwright, Cypress, Jasmine, Karma, pgTAP'],
+      ['AI-assisted engineering', 'Claude, Codex, Gemini: agent orchestration, code review, refactoring, debugging'],
     ],
     jobs: history(),
     projects: [
@@ -188,14 +190,14 @@ export const CVS = [
   {
     file: 'Vasyl_Demchuk_AI_Native_Fullstack_Engineer_CV',
     role: 'AI Native Fullstack Engineer',
-    tagline: 'LLM features, AI agents, Angular, TypeScript, .NET',
+    tagline: 'AI agent orchestration, LLM features, Angular, .NET, Django',
     summary:
-      'Full Stack Engineer with 5+ years of commercial experience who ships LLM features in products and uses AI coding agents in daily work. Built an AI quiz generator that runs across several model providers with schema-bound output, automatic repair of flawed answers, fallbacks, and usage limits. Introduced Claude-assisted workflows to a product team. Strong engineering base: Angular and TypeScript, .NET 10, PostgreSQL, and real-time systems, from banking and CRM to factory monitoring.',
+      'Full Stack Engineer with 5+ years of commercial experience who builds software by orchestrating AI agents. Leads two commercial products this way: AI plans and coordinates, subagents each do their own part, and nothing ships without review, tests, and human approval. Also builds LLM features, including a quiz generator that works across several model providers. Strong engineering base: Angular, TypeScript, .NET 10, Django, PostgreSQL, and real-time systems.',
     skills: [
+      ['AI agent orchestration', 'Claude Code, Codex, Gemini; task decomposition, subagents with separate roles, contract-first briefs, agent code review, project rules (CLAUDE.md, AGENTS.md), reusable agent skills'],
       ['LLM integration', 'Gemini, OpenAI, Anthropic, Groq, and OpenRouter APIs; prompt design, structured output (JSON Schema, tool use), output validation, provider fallback, rate limits and quotas'],
-      ['AI-assisted engineering', 'Claude Code, Codex, project rules (CLAUDE.md, AGENTS.md), reusable agent skills, refactoring, debugging, workflow automation'],
-      ['Backend and data', '.NET 10, C#, REST APIs, SignalR, Node.js, Express, Supabase Edge Functions, PostgreSQL, TimescaleDB, Redis'],
-      ['Frontend', 'Angular 12–22, TypeScript, RxJS, Signals, NgRx, NGXS, Svelte, Vue.js, React, SCSS, design systems'],
+      ['Backend and data', '.NET 10, C#, Python, Django, Celery, REST APIs, SignalR, Node.js, Express, Supabase Edge Functions, PostgreSQL, TimescaleDB, Redis'],
+      ['Frontend', 'Angular 12–22, TypeScript, RxJS, Signals, NgRx, SignalStore, NGXS, Svelte, Vue.js, React, SCSS, design systems'],
       ['Quality and delivery', 'Playwright, Vitest, Jasmine, Karma, Cypress, pgTAP, GitHub Actions, Jenkins, Docker, Sentry'],
     ],
     projectsTitle: 'AI projects',
@@ -225,7 +227,10 @@ export const CVS = [
     jobs: history({
       ostriv: [
         JOBS.ostriv.points[0],
-        'Developed the .NET 10 backend with PostgreSQL, TimescaleDB, and Redis, and streamed live sensor data to an Angular 22 frontend over SignalR.',
+        'Use AI as an orchestrator: a lead agent plans the work, fixes the API contract, and reviews, while subagents build the backend and frontend from separate briefs with strict limits.',
+        'Set the quality gate for agent code: review, automated tests, mutation checks, migrations run both ways, and live checks in the browser. Production releases need human approval.',
+        'Keep plans, decisions, and architecture rules in the repositories so every agent works from the same context.',
+        'Shipped this way on .NET 10, TimescaleDB, SignalR, and Angular 22 for the factory, and on Django, Celery, and Angular 22 for HR and CRM: automation rules, webhooks, sandboxed functions, and document co-editing.',
       ],
       binotel: [
         JOBS.binotel.points[3],
