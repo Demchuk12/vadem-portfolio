@@ -39,7 +39,7 @@ src/app/
 ├── tech-dashboard.*   bento grid of technologies
 ├── live-demo.ts       hero "line monitor" (simulated data)
 ├── certs.*            certifications strip
-├── cv-menu.ts         one trigger, Frontend and Full Stack CVs
+├── cv-menu.ts         one trigger, three CVs: Frontend, Full Stack, AI Native Fullstack
 ├── brand-icon.ts      GitHub / LinkedIn / Telegram / npm marks
 └── reveal.ts          scroll-reveal directive (one shared IntersectionObserver)
 ```
@@ -53,6 +53,9 @@ npm run lint
 npm test        # Vitest: content integrity, utilities, page rendering
 npm run build   # prerenders / and /uk into dist/portfolio/browser
 ```
+
+CV text lives in `cv/content.mjs`; `npm run cv` prints the PDFs into `public/` and needs Chrome
+(set `CHROME` to its path if it is not found).
 
 Content changes go to `src/app/data.ts`; tests check that both languages stay in sync and that
 every screenshot and CV file referenced there exists.

@@ -7,6 +7,7 @@ import type { Lang } from './data';
 const CVS = [
   { id: 'frontend', role: 'Frontend Engineer', file: 'Vasyl_Demchuk_Frontend_Engineer_CV.pdf' },
   { id: 'fullstack', role: 'Full Stack Engineer', file: 'Vasyl_Demchuk_Full_Stack_Engineer_CV.pdf' },
+  { id: 'ai-native', role: 'AI Native Fullstack Engineer', file: 'Vasyl_Demchuk_AI_Native_Fullstack_Engineer_CV.pdf' },
 ] as const;
 
 const TEXT = {
@@ -14,7 +15,7 @@ const TEXT = {
   en: { button: 'Download CV', short: 'CV', label: 'CV version' },
 } as const;
 
-/** One CV trigger, two PDFs: the recruiter picks the version that matches the vacancy. */
+/** One CV trigger, three PDFs: the recruiter picks the version that matches the vacancy. */
 @Component({
   selector: 'pf-cv-menu',
   imports: [VdButton, VdIcon, VdMenu, VdMenuItem, VdMenuLabel, VdMenuTrigger],

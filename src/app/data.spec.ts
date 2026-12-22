@@ -39,8 +39,9 @@ describe('content data', () => {
     }
   });
 
-  it('ships both CV files', () => {
+  it('ships every CV file', () => {
     expect(existsSync(publicFile('Vasyl_Demchuk_Frontend_Engineer_CV.pdf'))).toBe(true);
     expect(existsSync(publicFile('Vasyl_Demchuk_Full_Stack_Engineer_CV.pdf'))).toBe(true);
+    expect(existsSync(publicFile('Vasyl_Demchuk_AI_Native_Fullstack_Engineer_CV.pdf'))).toBe(true);
   });
 });
