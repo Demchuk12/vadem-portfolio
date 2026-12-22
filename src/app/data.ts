@@ -52,25 +52,29 @@ export const JOBS: Job[] = [
     company: 'Molochnyi Ostriv',
     role: { uk: 'Full Stack Engineer (контракт)', en: 'Full Stack Engineer (Contract)' },
     product: {
-      uk: 'Автоматизація виробництва та моніторинг заводу',
-      en: 'Factory process automation and plant monitoring',
+      uk: 'Автоматизація заводу; платформа HR і CRM',
+      en: 'Factory automation; HR and CRM platform',
     },
     from: '2026-07',
     period: { uk: 'лип 2026 – зараз', en: 'Jul 2026 – Present' },
-    stack: ['.NET 10', 'Angular 22', 'PostgreSQL', 'TimescaleDB', 'Redis', 'SignalR'],
+    stack: ['Angular 22', '.NET 10', 'Django', 'PostgreSQL', 'TimescaleDB', 'Redis', 'SignalR', 'Celery', 'AI agents'],
     current: true,
     points: [
       {
-        uk: 'Спроєктував і створив систему автоматизації виробничих процесів та платформу моніторингу заводу в реальному часі на даних PLC-сенсорів, від початку до кінця.',
-        en: 'Designed and built a factory process automation system and a real-time plant monitoring platform driven by PLC sensor data, end to end.',
+        uk: 'Веду два продукти від початку до кінця: автоматизацію й моніторинг заводу в реальному часі на даних PLC-сенсорів та внутрішню платформу HR і CRM.',
+        en: 'Lead two products end to end: factory automation with real-time monitoring driven by PLC sensor data, and an internal HR and CRM platform.',
       },
       {
-        uk: 'Бекенд на .NET 10: PostgreSQL для операційних даних, TimescaleDB для часових рядів сенсорів, Redis для кешу.',
-        en: 'Backend on .NET 10 with PostgreSQL for operational data, TimescaleDB for time-series sensor data, and Redis for caching.',
+        uk: 'Завод: бекенд на .NET 10 з PostgreSQL, TimescaleDB і Redis, живі дані через SignalR у фронтенд на Angular 22.',
+        en: 'Factory: .NET 10 backend with PostgreSQL, TimescaleDB, and Redis, streaming live data over SignalR to an Angular 22 frontend.',
       },
       {
-        uk: 'Доставка показників сенсорів і живих виробничих даних в UI через SignalR; фронтенд на Angular 22 з live-дашбордами.',
-        en: 'Real-time delivery of sensor readings and live production data to the UI via SignalR; Angular 22 frontend with live dashboards.',
+        uk: 'HR і CRM: Angular 22 та Django з Celery. Правила автоматизації, вебхуки, власні функції в ізольованому середовищі, спільне редагування документів.',
+        en: 'HR and CRM: Angular 22 and Django with Celery. Automation rules, webhooks, sandboxed custom functions, and document co-editing.',
+      },
+      {
+        uk: 'Працюю з AI як оркестратор: ділю роботу між субагентами, кожен робить свою частину, а зміни проходять рев’ю й тести перед релізом.',
+        en: 'Use AI as an orchestrator: work is split between subagents that each do their own part, and changes are reviewed and tested before release.',
       },
     ],
   },
