@@ -3,6 +3,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  Injector,
   afterNextRender,
   computed,
   effect,
@@ -93,6 +94,7 @@ export class App {
   private readonly router = inject(Router);
   private readonly title = inject(Title);
   private readonly meta = inject(Meta);
+  private readonly injector = inject(Injector);
 
   protected readonly profile = PROFILE;
   protected readonly brandOf = brandOf;
@@ -105,13 +107,17 @@ export class App {
    */
   protected readonly lang = signal<Lang>(langOf(this.doc.location?.pathname ?? '/'));
   protected readonly theme = signal<Theme>(this.initialTheme());
-  /** Section currently in view, for the nav highlight. */
-  protected readonly active = signal<string>('');
+  /** Section crossing the upper third of the viewport. */
+  private readonly inView = signal<string>('');
+  /** Contact is too short to reach that line on tall screens, so the end of the page counts as Contact. */
+  private readonly atPageEnd = signal(false);
+  /** Section to highlight in the nav; Certifications and Education match no nav item. */
+  protected readonly active = computed(() => (this.atPageEnd() ? 'contact' : this.inView()));
   /** The mobile tab bar stays out of the way while the hero (with its own CTAs) is on screen. */
   protected readonly pastHero = computed(() => this.active() !== '' && this.active() !== 'top');
-  /** Older jobs stay collapsed until asked for. */
+  /** Every job is listed; older ones show only their heading until details are asked for. */
   protected readonly showAllJobs = signal(false);
-  protected readonly visibleJobsCount = 3;
+  protected readonly detailedJobsCount = 3;
   protected readonly sections = [
     { id: 'experience', icon: 'activity' },
     { id: 'projects', icon: 'folder' },
@@ -132,10 +138,6 @@ export class App {
       datetime: j.from,
     }));
   });
-  protected readonly shownJobs = computed(() =>
-    this.showAllJobs() ? this.jobs() : this.jobs().slice(0, this.visibleJobsCount),
-  );
-  protected readonly hiddenJobsCount = computed(() => this.jobs().length - this.visibleJobsCount);
 
   constructor() {
     // Runs during prerender too, so each language's HTML carries its own head tags.
@@ -150,7 +152,10 @@ export class App {
       this.meta.updateTag({ property: 'og:description', content: t.metaDescription });
       this.meta.updateTag({ property: 'og:url', content: url });
       this.meta.updateTag({ property: 'og:locale', content: l === 'uk' ? 'uk_UA' : 'en_US' });
+      this.meta.updateTag({ property: 'og:image', content: `${SITE}/og-${l}.png` });
+      this.meta.updateTag({ property: 'og:image:alt', content: t.ogAlt });
       this.meta.updateTag({ name: 'twitter:title', content: t.metaTitle });
+      this.meta.updateTag({ name: 'twitter:image', content: `${SITE}/og-${l}.png` });
       this.setLink('canonical', url);
       this.setLink('alternate', SITE, 'en');
       this.setLink('alternate', `${SITE}/uk`, 'uk');
@@ -183,23 +188,40 @@ export class App {
     link.setAttribute('href', href);
   }
 
-  /** Scroll-spy: the section crossing the upper third of the viewport is "active". */
   private watchSections(): void {
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
       if (typeof IntersectionObserver === 'undefined') return;
       const io = new IntersectionObserver(
         (entries) => {
-          for (const e of entries) if (e.isIntersecting) this.active.set(e.target.id);
+          for (const e of entries) if (e.isIntersecting) this.inView.set(e.target.id);
         },
         { rootMargin: '-35% 0px -60% 0px' },
       );
-      for (const id of ['top', ...this.sections.map((s) => s.id)]) {
-        const el = this.doc.getElementById(id);
-        if (el) io.observe(el);
-      }
-      destroyRef.onDestroy(() => io.disconnect());
+      for (const el of this.doc.querySelectorAll('main > section[id]')) io.observe(el);
+      const view = this.doc.defaultView;
+      const root = this.doc.documentElement;
+      const onScroll = () => this.atPageEnd.set(root.scrollTop > 0 && root.scrollTop + root.clientHeight >= root.scrollHeight - 2);
+      onScroll();
+      view?.addEventListener('scroll', onScroll, { passive: true });
+      destroyRef.onDestroy(() => {
+        io.disconnect();
+        view?.removeEventListener('scroll', onScroll);
+      });
     });
+  }
+
+  /** Hiding the details shortens the page above the button, so bring the button back into view. */
+  protected toggleJobs(event: Event): void {
+    const button = event.currentTarget as HTMLElement;
+    this.showAllJobs.update((v) => !v);
+    if (this.showAllJobs()) return;
+    afterNextRender(
+      () => {
+        if (button.getBoundingClientRect().top < 0) button.scrollIntoView({ block: 'center', behavior: 'instant' });
+      },
+      { injector: this.injector },
+    );
   }
 
   protected setLang(v: string | null): void {
@@ -233,6 +255,11 @@ export class App {
   /** "vadem-quiz.vercel.app" for the browser-frame address bar. */
   protected host(url: string): string {
     return new URL(url).host + new URL(url).pathname.replace(/\/$/, '');
+  }
+
+  /** Link target, for links that differ by language. */
+  protected url(href: string | Record<Lang, string>): string {
+    return typeof href === 'string' ? href : href[this.lang()];
   }
 
   protected tx<T extends Record<Lang, string>>(v: T): string {
