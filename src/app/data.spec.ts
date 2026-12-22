@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { COPY, JOBS, KOPIYCHYNA, PROJECTS } from './data';
+import { COPY, JOBS, PROJECTS } from './data';
 
 const publicFile = (p: string) => resolve(process.cwd(), 'public', p);
 
@@ -29,12 +29,14 @@ describe('content data', () => {
   });
 
   it('ships the desktop and optional phone screenshots in both sizes', () => {
-    for (const p of [...PROJECTS, KOPIYCHYNA]) {
-      expect(existsSync(publicFile(p.image))).toBe(true);
-      expect(existsSync(publicFile(p.image.replace('.webp', '-640.webp')))).toBe(true);
-      if (p.mobile) {
-        expect(existsSync(publicFile(p.mobile))).toBe(true);
-        expect(existsSync(publicFile(p.mobile.replace('.webp', '-390.webp')))).toBe(true);
+    for (const { image, mobile } of PROJECTS) {
+      for (const file of [image.uk, image.en]) {
+        expect(existsSync(publicFile(file))).toBe(true);
+        expect(existsSync(publicFile(file.replace('.webp', '-640.webp')))).toBe(true);
+      }
+      for (const file of mobile ? [mobile.uk, mobile.en] : []) {
+        expect(existsSync(publicFile(file))).toBe(true);
+        expect(existsSync(publicFile(file.replace('.webp', '-390.webp')))).toBe(true);
       }
     }
   });

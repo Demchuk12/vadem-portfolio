@@ -48,22 +48,27 @@ describe('App', () => {
     };
 
     await settle('/uk');
-    expect(navLinks()).toEqual(['/uk#experience', '/uk#stack', '/uk#projects', '/uk#contact']);
+    expect(navLinks()).toEqual(['/uk#experience', '/uk#projects', '/uk#stack', '/uk#contact']);
     expect(el.querySelector('.skip')?.getAttribute('href')).toBe('/uk#main');
     expect(document.documentElement.lang).toBe('uk');
 
     await settle('/');
-    expect(navLinks()).toEqual(['/#experience', '/#stack', '/#projects', '/#contact']);
+    expect(navLinks()).toEqual(['/#experience', '/#projects', '/#stack', '/#contact']);
     expect(document.documentElement.lang).toBe('en');
   });
 
-  it('expands the full tech stack from its toggle', async () => {
+  it('orders the page sections like the navigation, projects before the stack', async () => {
     const el = await render();
-    const toggle = el.querySelector<HTMLButtonElement>('[aria-controls="full-stack"]')!;
-    expect(toggle.getAttribute('aria-expanded')).toBe('false');
-    toggle.click();
-    TestBed.tick();
-    expect(toggle.getAttribute('aria-expanded')).toBe('true');
-    expect(el.querySelector('#full-stack')?.classList).toContain('bento--expanded');
+    const ids = [...el.querySelectorAll('main > section[id]')].map((s) => s.id).filter((id) => id !== 'top');
+    expect(ids).toEqual(['experience', 'projects', 'stack', 'contact']);
+  });
+
+  it('gives products a logo and leaves concepts as text', async () => {
+    const el = await render();
+    const withLogo = [...el.querySelectorAll('.tech')].filter((t) => t.querySelector('pf-tech-icon')).map((t) => t.textContent?.trim());
+    expect(el.querySelectorAll('.tech--core pf-tech-icon')).toHaveLength(5);
+    expect(withLogo).toContain('RxJS');
+    expect(withLogo).not.toContain('REST APIs');
+    expect(withLogo).not.toContain('IoT / PLC data');
   });
 });
