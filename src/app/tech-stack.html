@@ -9,7 +9,7 @@
         <ul class="techs" role="list">
           @for (it of g.items; track it.name) {
             <li class="tech" [class.tech--core]="it.core">
-              @if (it.core) {
+              @if (it.logo || it.image) {
                 <pf-tech-icon [name]="it.name" />
               }
               {{ it.name }}

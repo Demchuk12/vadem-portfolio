@@ -15,7 +15,7 @@ PostgreSQL, SignalR). Built with Angular 22 and my own component library,
   language and theme before first paint, so there is no flash and no layout shift.
 - **Live hero demo.** A small plant-monitor panel built from `@vadem/ui` charts and stats, fed by a
   simulated stream through signals. It pauses when off screen or in a background tab.
-- **Tech stack** as short text rows; the headline technologies carry logos from [Simple Icons](https://simpleicons.org) (CC0),
+- **Tech stack** as short text rows; products carry one-color logos from [Simple Icons](https://simpleicons.org) (CC0),
   tree-shaken to the icons in use.
 - **Project case studies** with browser and phone mockups, WebP screenshots with `srcset`.
 - **Certifications strip**: scroll-snap, arrow buttons, keyboard and swipe; nothing auto-plays.

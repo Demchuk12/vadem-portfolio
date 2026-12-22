@@ -32,6 +32,14 @@ html {
   :root[data-theme='auto'] .logo--light { display: inline; }
 }
 
+/* Image logos in the stack are gray like the rest; these four are too dark for the dark page as they are. */
+.tech pf-tech-icon img { filter: grayscale(1); }
+.tech img:is([src*='rxjs'], [src*='ngxs'], [src*='jenkins'], [src*='playwright']) { filter: grayscale(1) brightness(2); }
+:root[data-theme='light'] .tech pf-tech-icon img { filter: grayscale(1) brightness(0.8); }
+@media (prefers-color-scheme: light) {
+  :root[data-theme='auto'] .tech pf-tech-icon img { filter: grayscale(1) brightness(0.8); }
+}
+
 /* ---------- Motion (durations collapse to 0 under reduced motion via Vadem tokens) ---------- */
 :root.js .reveal {
   opacity: 0;

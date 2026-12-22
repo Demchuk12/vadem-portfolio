@@ -12,5 +12,8 @@
 
 .techs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--vd-space-2) var(--vd-space-5); }
 .tech { display: inline-flex; align-items: center; gap: var(--vd-space-2); line-height: 1.5; color: var(--vd-color-text-muted); }
-/* The five headline technologies carry a logo and full-strength text; the rest stay quiet. */
-.tech--core { --pf-tech-icon-size: 1.25rem; color: var(--vd-color-text); font-weight: 600; }
+/* Logos help scanning but stay in the text color; brand colors here would turn into noise. */
+.tech pf-tech-icon { --pf-tech-icon-size: 1rem; }
+/* The five headline technologies stand out by a larger logo and full-strength text. */
+.tech--core pf-tech-icon { --pf-tech-icon-size: 1.25rem; }
+.tech--core { color: var(--vd-color-text); font-weight: 600; }

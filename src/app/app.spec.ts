@@ -63,9 +63,12 @@ describe('App', () => {
     expect(ids).toEqual(['experience', 'projects', 'stack', 'contact']);
   });
 
-  it('puts a logo only on the five headline technologies', async () => {
+  it('gives products a logo and leaves concepts as text', async () => {
     const el = await render();
+    const withLogo = [...el.querySelectorAll('.tech')].filter((t) => t.querySelector('pf-tech-icon')).map((t) => t.textContent?.trim());
     expect(el.querySelectorAll('.tech--core pf-tech-icon')).toHaveLength(5);
-    expect(el.querySelectorAll('.tech pf-tech-icon')).toHaveLength(5);
+    expect(withLogo).toContain('RxJS');
+    expect(withLogo).not.toContain('REST APIs');
+    expect(withLogo).not.toContain('IoT / PLC data');
   });
 });
