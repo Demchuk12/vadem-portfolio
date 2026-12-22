@@ -215,7 +215,7 @@ export const PROJECTS: Project[] = [
     ],
     stack: ['Angular 22', '@vadem/ui', 'Supabase', 'Edge Functions', 'LLM APIs', 'Realtime', 'PWA'],
     links: [
-      { label: { uk: 'Відкрити', en: 'Open app' }, href: 'https://vadem-quiz.vercel.app', primary: true },
+      { label: { uk: 'Спробувати демо', en: 'Try the demo' }, href: 'https://vadem-quiz.vercel.app', primary: true },
       { label: { uk: 'GitHub', en: 'GitHub' }, href: 'https://github.com/Demchuk12/vadem-quiz' },
     ],
   },
@@ -236,7 +236,7 @@ export const PROJECTS: Project[] = [
     ],
     stack: ['SvelteKit 5', 'TypeScript', 'IndexedDB', 'Paraglide', 'PWA'],
     links: [
-      { label: { uk: 'Відкрити', en: 'Open app' }, href: 'https://tourist-report.vercel.app', primary: true },
+      { label: { uk: 'Спробувати демо', en: 'Try the demo' }, href: 'https://tourist-report.vercel.app', primary: true },
       { label: { uk: 'GitHub', en: 'GitHub' }, href: 'https://github.com/Demchuk12/tourist-report' },
     ],
   },
@@ -260,7 +260,7 @@ export const PROJECTS: Project[] = [
     ],
     stack: ['Angular 22', '@vadem/ui', 'Supabase', 'PostgreSQL', 'Playwright', 'PWA'],
     links: [
-      { label: { uk: 'Відкрити', en: 'Open app' }, href: 'https://kopiychyna.vercel.app', primary: true },
+      { label: { uk: 'Спробувати демо', en: 'Try the demo' }, href: 'https://kopiychyna.vercel.app', primary: true },
       { label: { uk: 'GitHub', en: 'GitHub' }, href: 'https://github.com/Demchuk12/kopiychyna' },
     ],
   },
