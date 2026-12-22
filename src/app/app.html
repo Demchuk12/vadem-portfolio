@@ -1,8 +1,8 @@
-<a class="skip" href="#main">{{ t().skip }}</a>
+<a class="skip" [href]="anchor('main')">{{ t().skip }}</a>
 
 <header class="top">
   <div class="wrap top__row">
-    <a class="brand" href="#top" aria-label="Vasyl Demchuk">
+    <a class="brand" [href]="anchor('top')" aria-label="Vasyl Demchuk">
       <span class="brand__mark" aria-hidden="true">
         <img class="logo logo--dark" src="brand/vadem-mark-dark.svg" alt="" width="24" height="23" />
         <img class="logo logo--light" src="brand/vadem-mark-light.svg" alt="" width="24" height="23" />
@@ -11,7 +11,7 @@
     </a>
     <nav class="nav" [attr.aria-label]="t().navLabel">
       @for (s of sections; track s.id) {
-        <a [href]="'#' + s.id" [attr.aria-current]="active() === s.id ? 'true' : null">{{ t().nav[s.id] }}</a>
+        <a [href]="anchor(s.id)" [attr.aria-current]="active() === s.id ? 'true' : null">{{ t().nav[s.id] }}</a>
       }
     </nav>
     <div class="top__controls">
@@ -268,7 +268,7 @@
 
 <nav class="tabbar" [class.tabbar--shown]="pastHero()" [attr.aria-label]="t().navLabel">
   @for (s of sections; track s.id) {
-    <a class="tabbar__item" [href]="'#' + s.id" [attr.aria-current]="active() === s.id ? 'true' : null">
+    <a class="tabbar__item" [href]="anchor(s.id)" [attr.aria-current]="active() === s.id ? 'true' : null">
       <vd-icon [name]="s.icon" />
       <span>{{ t().nav[s.id] }}</span>
     </a>

@@ -73,3 +73,16 @@ html {
   .tabbar__item[aria-current='true'] { color: var(--vd-color-text-accent); background: var(--vd-color-action-subtle); }
   .tabbar__item vd-icon { inline-size: 1.25rem; block-size: 1.25rem; }
 }
+
+/* Phones: three stats share one row; subgrid lines up their labels, values and captions. */
+@media (max-width: 40rem) {
+  .stats__item,
+  .stats__item .vd-stat__list {
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: var(--vd-space-1);
+  }
+  .stats__item { --vd-stat-value-size: var(--vd-text-xl); }
+  .stats__item .vd-stat__label { font-size: var(--vd-text-xs); }
+  .stats__item .vd-stat__meta { align-content: start; }
+}

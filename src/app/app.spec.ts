@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { Router, provideRouter } from '@angular/router';
 import { App } from './app';
 import { routes } from './app.routes';
 
@@ -35,5 +35,34 @@ describe('App', () => {
     expect(hrefs).toContain('Vasyl_Demchuk_Full_Stack_Engineer_CV.pdf');
     expect(hrefs).toContain('mailto:vasyldemchuk1@gmail.com');
     expect(hrefs).toContain('https://t.me/inseyul');
+  });
+
+  it('keeps in-page links on the current language page and follows the URL back', async () => {
+    const el = await render();
+    const router = TestBed.inject(Router);
+    const navLinks = () => [...el.querySelectorAll('.nav a')].map((a) => a.getAttribute('href'));
+    const settle = async (url: string) => {
+      await router.navigateByUrl(url);
+      TestBed.tick();
+    };
+
+    await settle('/uk');
+    expect(navLinks()).toEqual(['/uk#experience', '/uk#stack', '/uk#projects', '/uk#contact']);
+    expect(el.querySelector('.skip')?.getAttribute('href')).toBe('/uk#main');
+    expect(document.documentElement.lang).toBe('uk');
+
+    await settle('/');
+    expect(navLinks()).toEqual(['/#experience', '/#stack', '/#projects', '/#contact']);
+    expect(document.documentElement.lang).toBe('en');
+  });
+
+  it('expands the full tech stack from its toggle', async () => {
+    const el = await render();
+    const toggle = el.querySelector<HTMLButtonElement>('[aria-controls="full-stack"]')!;
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    toggle.click();
+    TestBed.tick();
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+    expect(el.querySelector('#full-stack')?.classList).toContain('bento--expanded');
   });
 });

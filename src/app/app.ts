@@ -10,7 +10,7 @@ import {
   signal,
 } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
-import { Router } from '@angular/router';
+import { NavigationEnd, Router } from '@angular/router';
 import { VdBadge } from '@vadem/ui/badge';
 import { VdButton } from '@vadem/ui/button';
 import { VdCopyButton } from '@vadem/ui/copy-button';
@@ -38,6 +38,8 @@ import { PfTechDashboard } from './tech-dashboard';
 import { COPY, JOBS, KOPIYCHYNA, type Lang, PROFILE, PROJECTS, SITE } from './data';
 
 type Theme = 'auto' | 'light' | 'dark';
+
+const langOf = (path: string): Lang => (/^\/uk([/?#]|$)/.test(path) ? 'uk' : 'en');
 
 function read(key: string): string | null {
   try {
@@ -102,9 +104,7 @@ export class App {
    * The URL decides the language (`/uk` or `/`), so the prerendered HTML and the hydrated app always
    * agree. The visitor's preference is applied before first paint by the redirect in index.html.
    */
-  protected readonly lang = signal<Lang>(
-    /^\/uk(\/|$)/.test(this.doc.location?.pathname ?? '/') ? 'uk' : 'en',
-  );
+  protected readonly lang = signal<Lang>(langOf(this.doc.location?.pathname ?? '/'));
   protected readonly theme = signal<Theme>(this.initialTheme());
   /** Section currently in view, for the nav highlight. */
   protected readonly active = signal<string>('');
@@ -162,6 +162,11 @@ export class App {
       this.doc.documentElement.setAttribute('data-theme', th);
       write('pf-theme', th);
     });
+    // Follow the URL, so the browser's Back and Forward buttons switch the language too.
+    const navigation = this.router.events.subscribe((e) => {
+      if (e instanceof NavigationEnd) this.lang.set(langOf(e.urlAfterRedirects));
+    });
+    inject(DestroyRef).onDestroy(() => navigation.unsubscribe());
     this.watchSections();
   }
 
@@ -201,7 +206,6 @@ export class App {
   protected setLang(v: string | null): void {
     if (v !== 'uk' && v !== 'en') return;
     write('pf-lang', v);
-    this.lang.set(v);
     void this.router.navigateByUrl(v === 'uk' ? '/uk' : '/');
   }
 
@@ -217,6 +221,14 @@ export class App {
     } else {
       this.theme.set(v);
     }
+  }
+
+  /**
+   * In-page link with an explicit path: `<base href="/">` would resolve a bare `#id` on /uk to `/#id`
+   * and leave the Ukrainian page.
+   */
+  protected anchor(id: string): string {
+    return `${this.lang() === 'uk' ? '/uk' : '/'}#${id}`;
   }
 
   /** "vadem-quiz.vercel.app" for the browser-frame address bar. */
