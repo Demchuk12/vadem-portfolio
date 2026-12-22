@@ -6,7 +6,8 @@ export interface Job {
   role: L10n;
   product: L10n;
   from: string; // ISO yyyy-mm
-  to: string;
+  /** Absent while the job is current. */
+  to?: string;
   period: L10n;
   stack: string[];
   points: L10n[];
@@ -54,8 +55,8 @@ export const JOBS: Job[] = [
       uk: 'Автоматизація виробництва та моніторинг заводу',
       en: 'Factory process automation and plant monitoring',
     },
-    from: '2026-07', to: '2026-11',
-    period: { uk: 'лип 2026 – лист 2026', en: 'Jul 2026 – Nov 2026' },
+    from: '2026-07',
+    period: { uk: 'лип 2026 – зараз', en: 'Jul 2026 – Present' },
     stack: ['.NET 10', 'Angular 22', 'PostgreSQL', 'TimescaleDB', 'Redis', 'SignalR'],
     current: true,
     points: [

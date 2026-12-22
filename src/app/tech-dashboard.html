@@ -9,7 +9,14 @@
   </div>
 </div>
 
-<div class="bento">
+<div class="toggle">
+  <button vdButton variant="ghost" aria-controls="full-stack" [attr.aria-expanded]="expanded()" (click)="expanded.set(!expanded())">
+    {{ expanded() ? t().showLess : t().showAll }}
+    <vd-icon slot="end" [name]="expanded() ? 'chevron-up' : 'chevron-down'" />
+  </button>
+</div>
+
+<div class="bento" id="full-stack" [class.bento--expanded]="expanded()">
   @for (g of groups; track g.id; let gi = $index) {
     <section vdCard class="group" [attr.data-group]="g.id" [pfReveal]="gi * 70" [attr.aria-labelledby]="'tg-' + g.id">
       <header class="group__head">

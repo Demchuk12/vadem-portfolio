@@ -43,4 +43,8 @@ describe('content data', () => {
     expect(existsSync(publicFile('Vasyl_Demchuk_Frontend_Engineer_CV.pdf'))).toBe(true);
     expect(existsSync(publicFile('Vasyl_Demchuk_Full_Stack_Engineer_CV.pdf'))).toBe(true);
   });
+
+  it('gives an end date to every job except the current one', () => {
+    for (const job of JOBS) expect(Boolean(job.to), job.company).toBe(!job.current);
+  });
 });

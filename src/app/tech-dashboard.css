@@ -70,3 +70,10 @@
   .tile__logo { --pf-tech-icon-size: 1.125rem; }
   .tile__name { font-size: 0.6875rem; overflow-wrap: anywhere; }
 }
+
+/* Phones: core stack first, the full grid on request. Without JS everything stays visible. */
+.toggle { display: none; }
+@media (max-width: 40rem) {
+  :host-context(:root.js) .toggle { display: flex; justify-content: center; }
+  :host-context(:root.js) .bento:not(.bento--expanded) { display: none; }
+}

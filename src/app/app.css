@@ -183,3 +183,13 @@
 
 .foot__link { display: inline-flex; align-items: center; gap: var(--vd-space-1-5); color: var(--vd-color-text-muted); text-decoration: none; }
 .foot__link:hover { color: var(--vd-color-text); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Phones: a tighter hero keeps the main button on the first screen; stats share one row. */
+@media (max-width: 40rem) {
+  .hero { padding-block: var(--vd-space-6) var(--vd-space-8); }
+  .hero__main { gap: var(--vd-space-4); }
+  .hero__lead { font-size: var(--vd-text-md); }
+  .hero__tags { order: 1; }
+  .stats { margin-block-start: var(--vd-space-2); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--vd-space-2); }
+  .stats__item { padding: var(--vd-space-3) var(--vd-space-2); }
+}
