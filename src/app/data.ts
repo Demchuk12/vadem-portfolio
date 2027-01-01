@@ -179,8 +179,8 @@ export const PROJECTS: Project[] = [
     name: { uk: 'Vadem UI', en: 'Vadem UI' },
     tagline: { uk: 'Власна Angular UI-бібліотека', en: 'My own Angular UI library' },
     summary: {
-      uk: 'Моя Angular UI-бібліотека, опублікована в npm як @vadem/ui. На ній зроблено цей сайт, Vadem Quiz і Копійчину.',
-      en: 'My Angular UI library, published on npm as @vadem/ui. This site, Vadem Quiz and Kopiychyna are built with it.',
+      uk: 'Моя Angular UI-бібліотека, опублікована в npm як @vadem/ui. На ній зроблено цей сайт, Vadem CRM, Vadem Quiz і Копійчину.',
+      en: 'My Angular UI library, published on npm as @vadem/ui. This site, Vadem CRM, Vadem Quiz and Kopiychyna are built with it.',
     },
     features: [
       { uk: '70+ компонентів на signals і OnPush', en: '70+ components built on signals and OnPush' },
@@ -196,6 +196,30 @@ export const PROJECTS: Project[] = [
       },
       { label: { uk: 'npm', en: 'npm' }, href: 'https://www.npmjs.com/package/@vadem/ui' },
       { label: { uk: 'GitHub', en: 'GitHub' }, href: 'https://github.com/Demchuk12/vadem-ui-angular' },
+    ],
+  },
+  {
+    id: 'vadem-crm',
+    image: { uk: 'projects/vadem-crm.webp', en: 'projects/vadem-crm-en.webp' },
+    mobile: { uk: 'projects/vadem-crm-mobile.webp', en: 'projects/vadem-crm-en-mobile.webp' },
+    name: { uk: 'Vadem CRM', en: 'Vadem CRM' },
+    tagline: { uk: 'CRM для управління продажами', en: 'Sales management CRM' },
+    summary: {
+      uk: 'Власний CRM-проєкт на Angular і .NET: угоди, ліди, контакти, задачі та аналітика продажів. Публічне інтерактивне демо працює на вигаданих даних прямо у браузері, без реєстрації.',
+      en: 'A personal CRM project built with Angular and .NET: deals, leads, contacts, tasks, and sales analytics. The public interactive demo runs entirely in your browser with fictional data and no sign-up.',
+    },
+    features: [
+      { uk: 'Kanban-воронка угод, ліди та каталог клієнтів', en: 'Kanban deal pipeline, leads, and customer directory' },
+      { uk: 'Задачі, звіти, аналітика та CSV-імпорт', en: 'Tasks, reports, analytics, and CSV import' },
+      { uk: 'Адаптивний UI на @vadem/ui, дві мови й теми', en: 'Responsive @vadem/ui interface, two languages and themes' },
+    ],
+    stack: ['Angular 22', '@vadem/ui', 'NgRx Signals', 'TypeScript', '.NET 10', 'PostgreSQL'],
+    links: [
+      {
+        label: { uk: 'Спробувати демо', en: 'Try the demo' },
+        href: { uk: 'https://vadem-crm-demo.vercel.app/?lang=uk', en: 'https://vadem-crm-demo.vercel.app/?lang=en' },
+        primary: true,
+      },
     ],
   },
   {
