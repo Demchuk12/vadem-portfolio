@@ -2,9 +2,9 @@ import type { VdIconName } from '@vadem/ui/icon';
 import {
   type SimpleIcon,
   siAngular, siClaude, siCss, siCypress, siDjango, siDocker, siDotnet, siExpress, siGit, siGooglegemini,
-  siHtml5, siIonic, siJasmine, siJavascript, siMaterialdesign, siNestjs, siNgrx, siNodedotjs,
+  siGithubactions, siHtml5, siIonic, siJasmine, siJavascript, siMaterialdesign, siNestjs, siNgrx, siNodedotjs,
   siPostgresql, siPostman, siPrisma, siPython, siReact, siRedis, siSass, siSentry, siSupabase, siSvelte,
-  siSwagger, siTailwindcss, siTelegram, siTimescale, siTypescript, siVuedotjs,
+  siOpenapiinitiative, siSwagger, siTailwindcss, siTelegram, siTimescale, siTypescript, siVercel, siVuedotjs,
 } from 'simple-icons';
 import type { L10n } from './data';
 
@@ -36,6 +36,7 @@ export const TECH_GROUPS: TechGroup[] = [
       { name: 'RxJS', image: '/tech/rxjs.svg' },
       { name: 'Signals', icon: 'activity' },
       { name: 'NgRx', logo: siNgrx },
+      { name: 'NgRx Signals', logo: siNgrx },
       { name: 'NGXS', image: '/tech/ngxs.png' },
       { name: 'JavaScript', logo: siJavascript },
       { name: 'Vue.js', logo: siVuedotjs },
@@ -56,6 +57,7 @@ export const TECH_GROUPS: TechGroup[] = [
     hint: { uk: 'Real-time потоки і часові ряди', en: 'Real-time streams and time series' },
     items: [
       { name: '.NET 10', logo: siDotnet, core: true },
+      { name: 'EF Core', logo: siDotnet },
       { name: 'C#', image: '/tech/csharp.svg' },
       { name: 'SignalR', image: '/tech/signalr.svg', core: true },
       { name: 'PostgreSQL', logo: siPostgresql, core: true },
@@ -69,6 +71,7 @@ export const TECH_GROUPS: TechGroup[] = [
       { name: 'Prisma', logo: siPrisma },
       { name: 'Supabase', logo: siSupabase },
       { name: 'REST APIs', icon: 'globe' },
+      { name: 'OpenAPI', logo: siOpenapiinitiative },
       { name: 'Telegram Bot API', logo: siTelegram },
     ],
   },
@@ -82,6 +85,9 @@ export const TECH_GROUPS: TechGroup[] = [
       { name: 'Component systems', icon: 'layout-dashboard' },
       { name: 'State management', icon: 'git-branch' },
       { name: 'Design systems', icon: 'star' },
+      { name: 'Modular monolith', icon: 'layout-dashboard' },
+      { name: 'RBAC / ownership scope', icon: 'shield' },
+      { name: 'Workflow automation', icon: 'git-branch' },
     ],
   },
   {
@@ -90,6 +96,8 @@ export const TECH_GROUPS: TechGroup[] = [
     hint: { uk: 'Доставка й якість', en: 'Delivery and quality' },
     items: [
       { name: 'Git', logo: siGit },
+      { name: 'GitHub Actions', logo: siGithubactions },
+      { name: 'Vercel', logo: siVercel },
       { name: 'Docker', logo: siDocker },
       { name: 'Jenkins', image: '/tech/jenkins.svg' },
       { name: 'Postman', logo: siPostman },
@@ -99,6 +107,8 @@ export const TECH_GROUPS: TechGroup[] = [
       { name: 'Karma', image: '/tech/karma.svg' },
       { name: 'Cypress', logo: siCypress },
       { name: 'Playwright', image: '/tech/playwright.svg' },
+      { name: 'xUnit', icon: 'check-circle' },
+      { name: 'API contract testing', icon: 'check-circle' },
     ],
   },
   {
