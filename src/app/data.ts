@@ -213,7 +213,7 @@ export const PROJECTS: Project[] = [
       { uk: 'Задачі, звіти, аналітика та CSV-імпорт', en: 'Tasks, reports, analytics, and CSV import' },
       { uk: 'Адаптивний UI на @vadem/ui, дві мови й теми', en: 'Responsive @vadem/ui interface, two languages and themes' },
     ],
-    stack: ['Angular 22', '@vadem/ui', 'NgRx Signals', 'TypeScript', '.NET 10', 'PostgreSQL'],
+    stack: ['Angular 22', '@vadem/ui', 'NgRx Signals', 'TypeScript', '.NET 10', 'EF Core', 'PostgreSQL', 'OpenAPI', 'Playwright'],
     links: [
       {
         label: { uk: 'Спробувати демо', en: 'Try the demo' },
